@@ -3,13 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="CamperRadar: mappa interattiva per trovare campeggi e aree sosta camper aperti nelle date di arrivo e partenza, con filtri per struttura e GPS." />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#1e293b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CamperRadar" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CamperRadar — Mappa Campeggi e Aree Camper Aperti" />
+  <meta property="og:description" content="Filtra campeggi e aree sosta camper in base alle date di arrivo e partenza, al tipo di struttura e alla tua posizione GPS." />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>CamperRadar</title>
+  <title>CamperRadar — Mappa Campeggi e Aree Camper Aperti per Data</title>
 
   <!-- Leaflet CSS -->
   <link
@@ -203,6 +208,16 @@
       width: 100%;
     }
 
+    .seo-summary {
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      padding: 6px 14px;
+      border-top: 1px solid #334155;
+      z-index: 1050;
+    }
+
     .gps-dot-wrapper {
       position: relative;
       width: 22px;
@@ -325,7 +340,7 @@
   <header>
     <div class="brand">
       <h1>CamperRadar</h1>
-      <span class="versione">v1.4</span>
+      <span class="versione">v1.5</span>
     </div>
 
     <div class="header-actions">
@@ -361,12 +376,16 @@
       </label>
       <div class="menu-footer-info">
         <span id="statoGpsTesto">GPS: ricerca posizione...</span>
-        <span>CamperRadar v1.4</span>
+        <span>CamperRadar v1.5</span>
       </div>
     </div>
   </header>
 
   <div id="map"></div>
+
+  <footer class="seo-summary">
+    <h2>Mappa interattiva per campeggi e aree di sosta camper aperti in base alle date di arrivo e partenza, con filtri per tipo di struttura e posizione GPS.</h2>
+  </footer>
 
   <!-- Leaflet JS -->
   <script
