@@ -1,4 +1,4 @@
-const CACHE_NAME = "cercacampeggi-v2";
+const CACHE_NAME = "cercacampeggi-v1.8";
 const ASSETS = [
   "./",
   "./index.html",
