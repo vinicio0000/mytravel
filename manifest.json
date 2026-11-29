@@ -1,6 +1,6 @@
 {
-  "name": "CamperRadar",
-  "short_name": "CamperRadar",
+  "name": "Cerca Campeggi",
+  "short_name": "CercaCampeggi",
   "description": "Mappa campeggi e aree di sosta camper",
   "start_url": "./index.html",
   "scope": "./",
