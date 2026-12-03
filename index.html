@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="description" content="Cerca Campeggi: mappa interattiva per trovare campeggi e aree sosta camper aperti nelle date di arrivo e partenza, con filtri per struttura e GPS." />
+  <meta name="description" content="Cerca Campeggi: mappa interattiva per trovare campeggi, aree sosta camper, parcheggi e bivacchi aperti nelle date di arrivo e partenza, con filtri per struttura, nazione e GPS." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#1e293b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Cerca Campeggi" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Cerca Campeggi — Mappa Campeggi e Aree Camper Aperti" />
-  <meta property="og:description" content="Filtra campeggi e aree sosta camper in base alle date di arrivo e partenza, al tipo di struttura e alla tua posizione GPS." />
+  <meta property="og:title" content="Cerca Campeggi — Mappa Campeggi, Sosta Camper, Parcheggi e Bivacchi" />
+  <meta property="og:description" content="Filtra campeggi, aree sosta camper, parcheggi e bivacchi in base alle date di arrivo e partenza, alla nazione e alla tua posizione GPS." />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Cerca Campeggi — Mappa Campeggi e Aree Camper Aperti per Data</title>
+  <title>Cerca Campeggi — Mappa Campeggi, Sosta Camper, Parcheggi e Bivacchi</title>
 
   <!-- Leaflet CSS -->
   <link
@@ -44,12 +44,12 @@
     header {
       background: #1e293b;
       color: #f8fafc;
-      padding: 10px 14px;
+      padding: 6px 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
       z-index: 1100;
       position: relative;
@@ -62,13 +62,13 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
       min-width: 0;
       flex-shrink: 1;
     }
 
     header h1 {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: 0.2px;
       white-space: nowrap;
@@ -77,11 +77,11 @@
     }
 
     .versione {
-      font-size: 11px;
+      font-size: 10px;
       background: #334155;
       color: #cbd5e1;
-      padding: 2px 6px;
-      border-radius: 6px;
+      padding: 1px 5px;
+      border-radius: 5px;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
@@ -90,7 +90,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -99,10 +99,10 @@
       background: #2563eb;
       color: #fff;
       border: none;
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 12px;
+      font-size: 11px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -114,10 +114,10 @@
     .badge {
       background: #16a34a;
       color: #fff;
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 12px;
+      font-size: 11.5px;
       white-space: nowrap;
     }
 
@@ -126,9 +126,9 @@
       background: #334155;
       color: #f8fafc;
       border: 1px solid #475569;
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 18px;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 17px;
       line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
@@ -142,26 +142,27 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      font-size: 0.86rem;
+      gap: 6px;
+      font-size: 0.8rem;
     }
 
-    .controlli label {
-      display: flex;
+    .controlli > label {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .controlli input[type="date"],
     .controlli input[type="text"],
     .controlli select {
-      padding: 6px 8px;
-      border-radius: 6px;
+      padding: 4px 6px;
+      border-radius: 5px;
       border: 1px solid #475569;
       background: #0f172a;
       color: #f8fafc;
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       -webkit-user-select: text;
       user-select: text;
     }
@@ -173,45 +174,76 @@
     }
 
     .search-box input[type="text"] {
-      padding-right: 26px;
-      width: 175px;
+      padding-right: 22px;
+      width: 145px;
     }
 
     .btn-clear-search {
       position: absolute;
-      right: 5px;
+      right: 4px;
       background: transparent;
       border: none;
       color: #94a3b8;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       cursor: pointer;
       display: none;
-      padding: 2px 4px;
+      padding: 1px 3px;
     }
 
     .btn-clear-search:hover {
       color: #f8fafc;
     }
 
+    .gruppo-tipi {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      background: #0f172a;
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid #475569;
+    }
+
+    .gruppo-tipi label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 4px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tipo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid #ffffff;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
     .controlli input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+      width: 15px;
+      height: 15px;
       accent-color: #2563eb;
+      flex-shrink: 0;
     }
 
     .menu-footer-info {
       display: none;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: #94a3b8;
       border-top: 1px solid #334155;
-      padding-top: 8px;
-      margin-top: 4px;
+      padding-top: 6px;
+      margin-top: 2px;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1080px) {
       header {
-        padding: 8px 10px;
-        gap: 8px;
+        padding: 7px 10px;
+        gap: 6px;
       }
 
       .header-top {
@@ -239,17 +271,18 @@
         flex-direction: column;
         align-items: stretch;
         background: #0f172a;
-        padding: 12px;
-        border-radius: 10px;
+        padding: 10px;
+        border-radius: 8px;
         border: 1px solid #334155;
-        gap: 12px;
+        gap: 9px;
+        font-size: 0.84rem;
       }
 
       .controlli.aperto {
         display: flex;
       }
 
-      .controlli label {
+      .controlli > label {
         justify-content: space-between;
       }
 
@@ -257,8 +290,23 @@
       .controlli select,
       .search-box,
       .search-box input[type="text"] {
-        min-width: 165px;
+        min-width: 155px;
         width: 100%;
+        padding: 5px 8px;
+        font-size: 0.84rem;
+      }
+
+      .gruppo-tipi {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 14px;
+        padding: 7px 9px;
+      }
+
+      .gruppo-tipi label {
+        justify-content: flex-start;
+        gap: 6px;
+        font-size: 0.82rem;
       }
 
       .menu-footer-info {
@@ -419,15 +467,38 @@
       color: #475569;
     }
 
-    .tipo-badge {
-      background: #e0f2fe;
-      color: #075985;
+    .tipo-campeggio {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .tipo-sosta {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .tipo-parcheggio {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tipo-bivacco {
+      background: #f3e8ff;
+      color: #6b21a8;
     }
 
     .popup-note {
       font-size: 0.82rem;
       color: #334155;
       margin-top: 4px;
+      word-break: break-word;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .popup-note a {
+      color: #2563eb;
+      text-decoration: underline;
     }
 
     .popup-links {
@@ -489,6 +560,31 @@
       background: #475569;
       color: #ffffff;
     }
+
+    .legenda-mappa {
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      border: 1px solid #334155;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .legenda-riga {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legenda-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -497,7 +593,7 @@
     <div class="header-top">
       <div class="brand">
         <h1>Cerca Campeggi</h1>
-        <span class="versione">v1.9</span>
+        <span class="versione">v2.2</span>
       </div>
 
       <div class="header-actions">
@@ -521,24 +617,42 @@
         <input type="date" id="dataFine" />
       </label>
       <label>
-        Struttura:
-        <select id="filtroTipo">
-          <option value="tutti">Tutti</option>
-          <option value="camping">Solo Campeggi</option>
-          <option value="area_camper">Solo Aree Camper</option>
+        Nazione:
+        <select id="filtroNazione">
+          <option value="tutte">Tutte</option>
+          <option value="ES">Spagna (ES)</option>
+          <option value="MA">Marocco (MA)</option>
         </select>
       </label>
+      <div class="gruppo-tipi" id="filtroTipi" role="group" aria-label="Filtra per tipo di struttura">
+        <label>
+          <input type="checkbox" class="chk-tipo" value="campeggio" checked style="accent-color:#16a34a;" />
+          <span class="tipo-dot" style="background:#16a34a;"></span>Campeggi
+        </label>
+        <label>
+          <input type="checkbox" class="chk-tipo" value="sosta camper" checked style="accent-color:#2563eb;" />
+          <span class="tipo-dot" style="background:#2563eb;"></span>Sosta Camper
+        </label>
+        <label>
+          <input type="checkbox" class="chk-tipo" value="parcheggio" checked style="accent-color:#d97706;" />
+          <span class="tipo-dot" style="background:#d97706;"></span>Parcheggi
+        </label>
+        <label>
+          <input type="checkbox" class="chk-tipo" value="bivacco" checked style="accent-color:#7c3aed;" />
+          <span class="tipo-dot" style="background:#7c3aed;"></span>Bivacchi
+        </label>
+      </div>
       <label>
-        <span>Mostra date da verificare</span>
+        <span>Date da verificare</span>
         <input type="checkbox" id="mostraIgnoti" />
       </label>
       <label>
-        <span>Centra su di me (GPS)</span>
+        <span>Centra GPS</span>
         <input type="checkbox" id="autoCentraGps" checked />
       </label>
       <div class="menu-footer-info">
         <span id="statoGpsTesto">GPS: ricerca posizione...</span>
-        <span>Cerca Campeggi v1.9</span>
+        <span>Cerca Campeggi v2.2</span>
       </div>
     </div>
   </header>
@@ -555,7 +669,7 @@
   </div>
 
   <footer class="seo-summary">
-    <h2>Mappa interattiva per campeggi e aree di sosta camper aperti in base alle date di arrivo e partenza, con filtri per tipo di struttura e posizione GPS.</h2>
+    <h2>Mappa interattiva per campeggi, aree di sosta camper, parcheggi e bivacchi aperti in base alle date di arrivo e partenza, con filtri per tipo di struttura, nazione e posizione GPS.</h2>
   </footer>
 
   <!-- Leaflet JS -->
@@ -606,12 +720,27 @@
       btnInstall.style.display = "none";
     });
 
-    const map = L.map("map").setView([40.2, -3.5], 6);
+    const map = L.map("map").setView([35.5, -5.0], 5);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
+
+    // Legenda colori strutture
+    const legenda = L.control({ position: "bottomleft" });
+    legenda.onAdd = function () {
+      const div = L.DomUtil.create("div", "legenda-mappa");
+      div.innerHTML = `
+        <div class="legenda-riga"><span class="legenda-dot" style="background:#16a34a"></span>Campeggio</div>
+        <div class="legenda-riga"><span class="legenda-dot" style="background:#2563eb"></span>Sosta Camper</div>
+        <div class="legenda-riga"><span class="legenda-dot" style="background:#d97706"></span>Parcheggio</div>
+        <div class="legenda-riga"><span class="legenda-dot" style="background:#7c3aed"></span>Bivacco</div>
+        <div class="legenda-riga"><span class="legenda-dot" style="background:#94a3b8"></span>Date da verificare</div>
+      `;
+      return div;
+    };
+    legenda.addTo(map);
 
     const layerCampeggi = L.layerGroup().addTo(map);
     const layerPercorso = L.layerGroup().addTo(map);
@@ -655,9 +784,21 @@
       });
     }
 
-    const iconaAperta = creaIcona("#16a34a");
+    const ICONE_TIPO = {
+      "campeggio": creaIcona("#16a34a"),
+      "sosta camper": creaIcona("#2563eb"),
+      "parcheggio": creaIcona("#d97706"),
+      "bivacco": creaIcona("#7c3aed")
+    };
     const iconaIgnota = creaIcona("#94a3b8");
     const iconaDestinazione = creaIcona("#dc2626");
+
+    const CONFIG_TIPO = {
+      "campeggio": { label: "Campeggio", badgeClass: "tipo-campeggio" },
+      "sosta camper": { label: "Sosta Camper", badgeClass: "tipo-sosta" },
+      "parcheggio": { label: "Parcheggio", badgeClass: "tipo-parcheggio" },
+      "bivacco": { label: "Bivacco", badgeClass: "tipo-bivacco" }
+    };
 
     const iconaGps = L.divIcon({
       className: "",
@@ -679,7 +820,8 @@
     const btnClearSearch = document.getElementById("btnClearSearch");
     const inputInizio = document.getElementById("dataInizio");
     const inputFine = document.getElementById("dataFine");
-    const filtroTipo = document.getElementById("filtroTipo");
+    const filtroNazione = document.getElementById("filtroNazione");
+    const checkboxesTipo = Array.from(document.querySelectorAll(".chk-tipo"));
     const checkIgnoti = document.getElementById("mostraIgnoti");
     const checkAutoCentra = document.getElementById("autoCentraGps");
     const statoGpsTesto = document.getElementById("statoGpsTesto");
@@ -700,12 +842,24 @@
 
     const STORAGE_KEY = "camperradar_prefs_v1";
 
+    function getTipiSelezionati() {
+      return checkboxesTipo.filter((chk) => chk.checked).map((chk) => chk.value);
+    }
+
+    function impostaTipiSelezionati(listaTipi) {
+      const set = new Set(listaTipi);
+      checkboxesTipo.forEach((chk) => {
+        chk.checked = set.has(chk.value);
+      });
+    }
+
     function salvaPreferenze() {
       try {
         const prefs = {
           dataInizio: inputInizio.value,
           dataFine: inputFine.value,
-          filtroTipo: filtroTipo.value,
+          filtroNazione: filtroNazione.value,
+          tipiAttivi: getTipiSelezionati(),
           mostraIgnoti: checkIgnoti.checked,
           autoCentraGps: checkAutoCentra.checked
         };
@@ -720,6 +874,7 @@
 
       const defaultInizio = oggi.toISOString().split("T")[0];
       const defaultFine = traUnaSettimana.toISOString().split("T")[0];
+      const tuttiTipi = ["campeggio", "sosta camper", "parcheggio", "bivacco"];
 
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -727,7 +882,18 @@
           const prefs = JSON.parse(raw);
           inputInizio.value = prefs.dataInizio || defaultInizio;
           inputFine.value = prefs.dataFine || defaultFine;
-          filtroTipo.value = prefs.filtroTipo || "tutti";
+          filtroNazione.value = prefs.filtroNazione || "tutte";
+
+          if (Array.isArray(prefs.tipiAttivi)) {
+            impostaTipiSelezionati(prefs.tipiAttivi);
+          } else if (prefs.filtroTipo && prefs.filtroTipo !== "tutti") {
+            const v = String(prefs.filtroTipo).toLowerCase().trim();
+            const mappato = v === "camping" ? "campeggio" : (v === "area_camper" ? "sosta camper" : v);
+            impostaTipiSelezionati(tuttiTipi.includes(mappato) ? [mappato] : tuttiTipi);
+          } else {
+            impostaTipiSelezionati(tuttiTipi);
+          }
+
           checkIgnoti.checked = Boolean(prefs.mostraIgnoti);
           checkAutoCentra.checked = prefs.autoCentraGps !== undefined ? Boolean(prefs.autoCentraGps) : true;
           return;
@@ -736,6 +902,7 @@
 
       inputInizio.value = defaultInizio;
       inputFine.value = defaultFine;
+      impostaTipiSelezionati(tuttiTipi);
     }
 
     caricaPreferenze();
@@ -792,9 +959,9 @@
 
       try {
         await navigator.clipboard.writeText(shareUrl);
-        alert("Link del campeggio copiato! Puoi incollarlo su WhatsApp o inviarlo.");
+        alert("Link della struttura copiato! Puoi incollarlo su WhatsApp o inviarlo.");
       } catch (e) {
-        prompt("Copia questo link per condividere il campeggio:", shareUrl);
+        prompt("Copia questo link per condividere la struttura:", shareUrl);
       }
     };
 
@@ -928,8 +1095,19 @@
     }
 
     function rilevaTipoStruttura(c) {
-      if (c.tipo) return c.tipo;
+      if (c.tipo) {
+        const t = String(c.tipo).toLowerCase().trim();
+        if (t === "camping") return "campeggio";
+        if (t === "area_camper") return "sosta camper";
+        if (CONFIG_TIPO[t]) return t;
+      }
       const nomeLower = (c.nome || "").toLowerCase();
+      if (nomeLower.includes("bivouac") || nomeLower.includes("bivacco")) {
+        return "bivacco";
+      }
+      if (nomeLower.includes("parking") || nomeLower.includes("parcheggio")) {
+        return "parcheggio";
+      }
       const paroleArea = [
         "area camper",
         "area sosta",
@@ -943,9 +1121,10 @@
         "camper area",
         "camper park",
         "autocaravans",
-        "stellplatz"
+        "stellplatz",
+        "aire "
       ];
-      return paroleArea.some((p) => nomeLower.includes(p)) ? "area_camper" : "camping";
+      return paroleArea.some((p) => nomeLower.includes(p)) ? "sosta camper" : "campeggio";
     }
 
     function formattaMMGG(dateObj) {
@@ -986,16 +1165,26 @@
       return true;
     }
 
+    function formattaNoteHtml(testo) {
+      if (!testo) return "";
+      const escaped = String(testo)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return escaped.replace(
+        /(https?:\/\/[^\s)<>"]+)/g,
+        '<a href="$1" target="_blank" rel="noopener">link ↗</a>'
+      );
+    }
+
     function creaPopupHtml(c, tipoStruttura, stato) {
       const badgeStato =
         stato === true
           ? `<span class="popup-stato stato-aperto">Aperto nelle date scelte</span>`
           : `<span class="popup-stato stato-ignoto">Date da verificare</span>`;
 
-      const badgeTipo =
-        tipoStruttura === "area_camper"
-          ? `<span class="popup-stato tipo-badge">Area Camper</span>`
-          : `<span class="popup-stato tipo-badge">Campeggio</span>`;
+      const cfgTipo = CONFIG_TIPO[tipoStruttura] || CONFIG_TIPO["campeggio"];
+      const badgeTipo = `<span class="popup-stato ${cfgTipo.badgeClass}">${cfgTipo.label}</span>`;
 
       const testoAperture =
         c.aperture && c.aperture.length > 0
@@ -1014,7 +1203,7 @@
 
       const acsiSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(`${c.nome || ""} ACSI`)}`;
       const navigaUrl = `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}&travelmode=driving`;
-      const safeId = String(c.id).replace(/'/g, "\'");
+      const safeId = String(c.id).replace(/'/g, "\\'");
 
       return `
         <div class="popup-titolo">${c.nome}</div>
@@ -1025,11 +1214,11 @@
           ${badgeStato}
         </div>
         <div style="font-size:0.82rem;"><strong>Aperture:</strong> ${testoAperture}</div>
-        ${c.note ? `<div class="popup-note">${c.note}</div>` : ""}
+        ${c.note ? `<div class="popup-note">${formattaNoteHtml(c.note)}</div>` : ""}
         <div class="popup-links">
           <a class="popup-link" href="${gmapsUrl}" target="_blank" rel="noopener">Google Maps ↗</a>
           <a class="popup-link" href="${googleSearchUrl}" target="_blank" rel="noopener">Cerca su Google ↗</a>
-          <a class="popup-link" href="${acsiSearchUrl}" target="_blank" rel="noopener">Verifica ACSI ↗</a>
+          ${tipoStruttura === "campeggio" ? `<a class="popup-link" href="${acsiSearchUrl}" target="_blank" rel="noopener">Verifica ACSI ↗</a>` : ""}
         </div>
         <div class="popup-actions">
           <a class="popup-btn btn-naviga" href="${navigaUrl}" target="_blank" rel="noopener">🚗 Naviga</a>
@@ -1045,7 +1234,8 @@
 
       const startStr = inputInizio.value;
       const endStr = inputFine.value;
-      const tipoSelezionato = filtroTipo.value;
+      const nazioneSelezionata = filtroNazione.value;
+      const tipiSelezionati = new Set(getTipiSelezionati());
       const includiIgnoti = checkIgnoti.checked;
       const testoRicerca = inputRicerca.value.trim().toLowerCase();
 
@@ -1064,13 +1254,17 @@
       for (const c of elencoCampeggi) {
         if (c.lat == null || c.lon == null) continue;
 
+        if (nazioneSelezionata !== "tutte" && String(c.nazione || "").toUpperCase() !== nazioneSelezionata) {
+          continue;
+        }
+
         if (testoRicerca.length > 0) {
           const testoCompleto = `${c.nome || ""} ${c.indirizzo || ""} ${c.note || ""}`.toLowerCase();
           if (!testoCompleto.includes(testoRicerca)) continue;
         }
 
         const tipoStruttura = rilevaTipoStruttura(c);
-        if (tipoSelezionato !== "tutti" && tipoStruttura !== tipoSelezionato) continue;
+        if (!tipiSelezionati.has(tipoStruttura)) continue;
 
         const stato = isApertoNelPeriodo(c.aperture, startStr, endStr);
         if (stato === false) continue;
@@ -1078,7 +1272,7 @@
 
         visibili++;
 
-        const icona = stato === true ? iconaAperta : iconaIgnota;
+        const icona = stato === true ? (ICONE_TIPO[tipoStruttura] || ICONE_TIPO["campeggio"]) : iconaIgnota;
         const popupHtml = creaPopupHtml(c, tipoStruttura, stato);
 
         const m = L.marker([c.lat, c.lon], { icon: icona })
@@ -1104,7 +1298,8 @@
       if (!marker) {
         const tipoStruttura = rilevaTipoStruttura(c);
         const stato = isApertoNelPeriodo(c.aperture, inputInizio.value, inputFine.value);
-        marker = L.marker([c.lat, c.lon], { icon: stato === true ? iconaAperta : iconaIgnota })
+        const icona = stato === true ? (ICONE_TIPO[tipoStruttura] || ICONE_TIPO["campeggio"]) : iconaIgnota;
+        marker = L.marker([c.lat, c.lon], { icon: icona })
           .bindPopup(creaPopupHtml(c, tipoStruttura, stato))
           .addTo(layerCampeggi);
       }
@@ -1113,13 +1308,23 @@
       marker.openPopup();
     }
 
-    fetch(`archivio.dat?v=${Date.now()}`, { cache: "no-store" })
-      .then((res) => {
-        if (!res.ok) throw new Error("Impossibile caricare archivio.dat");
-        return res.text();
-      })
-      .then((raw) => {
-        elencoCampeggi = _x(raw.trim(), _k);
+    async function caricaArchivio() {
+      const ts = Date.now();
+      try {
+        const res = await fetch(`archivio.dat?v=${ts}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("archivio.dat non disponibile");
+        const raw = await res.text();
+        return _x(raw.trim(), _k);
+      } catch (errDat) {
+        const resJson = await fetch(`camping.json?v=${ts}`, { cache: "no-store" });
+        if (!resJson.ok) throw new Error("Impossibile caricare archivio.dat o camping.json");
+        return await resJson.json();
+      }
+    }
+
+    caricaArchivio()
+      .then((dati) => {
+        elencoCampeggi = dati;
         aggiornaMappa();
         apriCampeggioDaUrl();
       })
@@ -1143,7 +1348,8 @@
 
     inputInizio.addEventListener("change", onFiltroChange);
     inputFine.addEventListener("change", onFiltroChange);
-    filtroTipo.addEventListener("change", onFiltroChange);
+    filtroNazione.addEventListener("change", onFiltroChange);
+    checkboxesTipo.forEach((chk) => chk.addEventListener("change", onFiltroChange));
     checkIgnoti.addEventListener("change", onFiltroChange);
 
     avviaTracciamentoGps();
