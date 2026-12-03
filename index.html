@@ -14,7 +14,7 @@
   <meta property="og:description" content="Filtra campeggi, aree sosta camper, parcheggi e bivacchi in base alle date di arrivo e partenza, alla nazione e alla tua posizione GPS." />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Cerca Campeggi — Mappa Campeggi, Sosta Camper, Parcheggi e Bivacchi</title>
+  <title>Cerca Campeggi — Mappa Campeggi, Sosta Camper, Parcheggi</title>
 
   <!-- Leaflet CSS -->
   <link
@@ -902,12 +902,79 @@
       btnInstall.style.display = "none";
     });
 
-    const map = L.map("map").setView([35.5, -5.0], 5);
+	
+	
+	const map = L.map("map").setView([35.5, -5.0], 5);
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
+      attribution: "&copy; OpenStreetMap contributors"
+    });
+
+    const esriNormale = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      {
+        maxZoom: 19,
+        attribution: "Tiles &copy; Esri"
+      }
+    );
+
+    const esriSatellitare = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {
+        maxZoom: 19,
+        attribution: "Tiles &copy; Esri"
+      }
+    );
+
+    const esriMista = L.layerGroup([
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 19,
+          attribution: "Tiles &copy; Esri"
+        }
+      ),
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 19,
+          opacity: 0.9
+        }
+      ),
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 19
+        }
+      )
+    ]);
+
+    const baseMaps = {
+      "OpenStreetMap": osmLayer,
+      "Esri Normale": esriNormale,
+      "Esri Satellitare": esriSatellitare,
+      "Esri Mista": esriMista
+    };
+
+    const MAP_STORAGE_KEY = "camperradar_basemap_v1";
+    let mappaSalvata = "OpenStreetMap";
+    try {
+      const saved = localStorage.getItem(MAP_STORAGE_KEY);
+      if (saved && baseMaps[saved]) mappaSalvata = saved;
+    } catch (e) {}
+
+    baseMaps[mappaSalvata].addTo(map);
+
+    L.control.layers(baseMaps, null, { position: "topright" }).addTo(map);
+
+    map.on("baselayerchange", (e) => {
+      try {
+        localStorage.setItem(MAP_STORAGE_KEY, e.name);
+      } catch (err) {}
+    });
+	
+	
 
     const layerCampeggi = L.layerGroup().addTo(map);
     const layerPercorso = L.layerGroup().addTo(map);
