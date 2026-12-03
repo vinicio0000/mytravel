@@ -1,0 +1,39 @@
+{
+  "keys": [
+    {
+      "nome": "Master",
+      "ruolo": "master",
+      "salt": "f5954d39fcb864d5d5dad9b4f01a5d85",
+      "wrapped": "387ce3df007362f31be4c0dce3659c293dfc65d8458dd7d457549326358db5cd",
+      "verifier": "10a7181f28af8cb9"
+    },
+    {
+      "nome": "dati",
+      "ruolo": "ospite",
+      "salt": "e6df4b9854081bb5648eaeb7ab0e09cc",
+      "wrapped": "46c3e68ec4f162e3d3ccc071289d1f524591cce37fcc169842cc7d9bbcbf81bb",
+      "verifier": "ba5c2c4325abccc6"
+    },
+    {
+      "nome": "ospite1",
+      "ruolo": "ospite",
+      "salt": "6e0d26a8073f94849e9057e164927a52",
+      "wrapped": "01e8a9d96c12fd3ff89eab927b478efb5ac68d2644e939e788a9c7ed2d8143ad",
+      "verifier": "32a4fdd961c8afdb"
+    },
+    {
+      "nome": "luli",
+      "ruolo": "ospite",
+      "salt": "2269ff6d84a8ba2a26bf529c84708ca0",
+      "wrapped": "625c6ff79e7b12d194ce49dc11fb066b072e715eb445628c14ffe5d3e25319eb",
+      "verifier": "6c18918716e1bf41"
+    },
+    {
+      "nome": "ospite2",
+      "ruolo": "ospite",
+      "salt": "d22bab485190b986efe83daac252d86f",
+      "wrapped": "396824768d5a7b21c3e44305a6a5408d4d77d11c05626647dbd7c40f4026dfda",
+      "verifier": "a4de0176431a1dbb"
+    }
+  ]
+}

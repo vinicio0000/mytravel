@@ -46,13 +46,13 @@
       color: #f8fafc;
       padding: 6px 10px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
       z-index: 1100;
       position: relative;
+      min-height: 44px;
     }
 
     .header-top {
@@ -64,7 +64,7 @@
       align-items: center;
       gap: 5px;
       min-width: 0;
-      flex-shrink: 1;
+      flex-shrink: 0;
     }
 
     header h1 {
@@ -92,6 +92,7 @@
       align-items: center;
       gap: 5px;
       flex-shrink: 0;
+      order: 3;
     }
 
     .btn-install {
@@ -99,7 +100,7 @@
       background: #2563eb;
       color: #fff;
       border: none;
-      padding: 3px 7px;
+      padding: 4px 8px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 11px;
@@ -111,10 +112,26 @@
       background: #1d4ed8;
     }
 
+    .btn-marocco-lock {
+      background: #d97706;
+      color: #fff;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-marocco-lock:hover {
+      background: #b45309;
+    }
+
     .badge {
       background: #16a34a;
       color: #fff;
-      padding: 3px 7px;
+      padding: 3px 8px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 11.5px;
@@ -127,8 +144,8 @@
       color: #f8fafc;
       border: 1px solid #475569;
       border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 17px;
+      padding: 4px 9px;
+      font-size: 15px;
       line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
@@ -138,33 +155,48 @@
       background: #475569;
     }
 
+    /* Controlli desktop compatti su una riga */
     .controlli {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      order: 2;
+      flex-wrap: nowrap;
+      min-width: 0;
     }
 
-    .controlli > label {
+    .ctrl-row {
+      display: contents;
+    }
+
+    .ctrl-field {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      cursor: pointer;
       white-space: nowrap;
+    }
+
+    .ctrl-field span {
+      color: #94a3b8;
+      font-size: 0.72rem;
     }
 
     .controlli input[type="date"],
     .controlli input[type="text"],
     .controlli select {
       padding: 4px 6px;
-      border-radius: 5px;
+      border-radius: 6px;
       border: 1px solid #475569;
       background: #0f172a;
       color: #f8fafc;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       -webkit-user-select: text;
       user-select: text;
+    }
+
+    .controlli input[type="date"] {
+      width: 118px;
     }
 
     .search-box {
@@ -175,7 +207,7 @@
 
     .search-box input[type="text"] {
       padding-right: 22px;
-      width: 145px;
+      width: 138px;
     }
 
     .btn-clear-search {
@@ -184,7 +216,7 @@
       background: transparent;
       border: none;
       color: #94a3b8;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
       display: none;
       padding: 1px 3px;
@@ -196,23 +228,30 @@
 
     .gruppo-tipi {
       display: inline-flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
-      background: #0f172a;
-      padding: 3px 7px;
-      border-radius: 5px;
-      border: 1px solid #475569;
+      gap: 4px;
     }
 
-    .gruppo-tipi label {
+    .tipo-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: flex-start;
       gap: 4px;
-      font-size: 0.78rem;
-      white-space: nowrap;
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 999px;
+      padding: 3px 7px;
+      font-size: 0.74rem;
+      color: #e2e8f0;
       cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s, border-color 0.15s;
+    }
+
+    .tipo-pill input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      margin: 0;
+      flex-shrink: 0;
     }
 
     .tipo-dot {
@@ -224,39 +263,46 @@
       flex-shrink: 0;
     }
 
+    .ctrl-toggles {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-toggles label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .controlli input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       accent-color: #2563eb;
       flex-shrink: 0;
     }
 
     .menu-footer-info {
       display: none;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: #94a3b8;
       border-top: 1px solid #334155;
       padding-top: 6px;
       margin-top: 2px;
     }
 
-    @media (max-width: 1080px) {
-      header {
-        padding: 7px 10px;
-        gap: 6px;
-      }
-
+    /* Layout compatto flottante su tablet e smartphone */
+    @media (max-width: 1180px) {
       .header-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: nowrap;
         width: 100%;
         gap: 6px;
-      }
-
-      header h1 {
-        font-size: 15px;
       }
 
       .btn-hamburger {
@@ -267,46 +313,77 @@
 
       .controlli {
         display: none;
-        width: 100%;
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 8px;
+        left: 8px;
+        max-width: 370px;
+        margin-left: auto;
         flex-direction: column;
         align-items: stretch;
-        background: #0f172a;
+        background: rgba(15, 23, 42, 0.96);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         padding: 10px;
-        border-radius: 8px;
+        border-radius: 10px;
         border: 1px solid #334155;
-        gap: 9px;
-        font-size: 0.84rem;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        gap: 8px;
+        z-index: 1300;
       }
 
       .controlli.aperto {
         display: flex;
       }
 
-      .controlli > label {
-        justify-content: space-between;
+      .ctrl-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .ctrl-field {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+      }
+
+      .ctrl-field span {
+        font-size: 0.7rem;
       }
 
       .controlli input[type="date"],
       .controlli select,
       .search-box,
       .search-box input[type="text"] {
-        min-width: 155px;
         width: 100%;
-        padding: 5px 8px;
-        font-size: 0.84rem;
+        min-width: 0;
+        padding: 5px 7px;
+        font-size: 0.8rem;
       }
 
       .gruppo-tipi {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px 14px;
-        padding: 7px 9px;
+        gap: 6px;
       }
 
-      .gruppo-tipi label {
+      .tipo-pill {
         justify-content: flex-start;
+        padding: 5px 8px;
+        border-radius: 7px;
+        font-size: 0.78rem;
+      }
+
+      .ctrl-toggles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 6px;
-        font-size: 0.82rem;
+        padding-top: 2px;
+      }
+
+      .ctrl-toggles label {
+        font-size: 0.78rem;
       }
 
       .menu-footer-info {
@@ -561,29 +638,106 @@
       color: #ffffff;
     }
 
-    .legenda-mappa {
-      background: rgba(15, 23, 42, 0.9);
-      color: #f8fafc;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      line-height: 1.5;
-      border: 1px solid #334155;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-    }
-
-    .legenda-riga {
-      display: flex;
+    /* Modale password Marocco */
+    .pwd-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 2000;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      padding: 16px;
     }
 
-    .legenda-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1.5px solid #ffffff;
-      flex-shrink: 0;
+    .pwd-modal-overlay.attiva {
+      display: flex;
+    }
+
+    .pwd-modal-card {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 20px;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .pwd-modal-card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .pwd-modal-card p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .pwd-modal-card input[type="password"] {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 7px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .pwd-modal-card input[type="password"]:focus {
+      outline: 2px solid #2563eb;
+      border-color: #2563eb;
+    }
+
+    .pwd-errore {
+      display: none;
+      color: #f87171;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .pwd-modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .pwd-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pwd-btn-annulla {
+      background: #334155;
+      color: #e2e8f0;
+    }
+
+    .pwd-btn-annulla:hover {
+      background: #475569;
+    }
+
+    .pwd-btn-sblocca {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .pwd-btn-sblocca:hover {
+      background: #1d4ed8;
     }
   </style>
 </head>
@@ -593,66 +747,77 @@
     <div class="header-top">
       <div class="brand">
         <h1>Cerca Campeggi</h1>
-        <span class="versione">v2.2</span>
+        <span class="versione">v2.3</span>
       </div>
 
       <div class="header-actions">
         <button class="btn-install" id="btnInstall">Installa App</button>
+        <button class="btn-marocco-lock" id="btnSbloccaMarocco" title="Sblocca campeggi Marocco">🔒 Marocco</button>
         <span class="badge" id="contatore">Caricamento...</span>
         <button class="btn-hamburger" id="btnMenu" aria-label="Apri menu filtri">☰</button>
       </div>
     </div>
 
     <div class="controlli" id="pannelloControlli">
-      <div class="search-box">
-        <input type="text" id="ricercaTesto" placeholder="Cerca nome o luogo..." autocomplete="off" />
-        <button class="btn-clear-search" id="btnClearSearch" title="Cancella ricerca">✕</button>
+      <div class="ctrl-row">
+        <div class="search-box">
+          <input type="text" id="ricercaTesto" placeholder="Cerca nome o luogo..." autocomplete="off" />
+          <button class="btn-clear-search" id="btnClearSearch" title="Cancella ricerca">✕</button>
+        </div>
+        <label class="ctrl-field">
+          <span>Nazione</span>
+          <select id="filtroNazione">
+            <option value="tutte">Tutte</option>
+            <option value="ES">Spagna (ES)</option>
+            <option value="MA" id="optMarocco">Marocco (MA) 🔒</option>
+          </select>
+        </label>
       </div>
-      <label>
-        Arrivo:
-        <input type="date" id="dataInizio" />
-      </label>
-      <label>
-        Partenza:
-        <input type="date" id="dataFine" />
-      </label>
-      <label>
-        Nazione:
-        <select id="filtroNazione">
-          <option value="tutte">Tutte</option>
-          <option value="ES">Spagna (ES)</option>
-          <option value="MA">Marocco (MA)</option>
-        </select>
-      </label>
+
+      <div class="ctrl-row">
+        <label class="ctrl-field">
+          <span>Arrivo</span>
+          <input type="date" id="dataInizio" />
+        </label>
+        <label class="ctrl-field">
+          <span>Partenza</span>
+          <input type="date" id="dataFine" />
+        </label>
+      </div>
+
       <div class="gruppo-tipi" id="filtroTipi" role="group" aria-label="Filtra per tipo di struttura">
-        <label>
+        <label class="tipo-pill">
           <input type="checkbox" class="chk-tipo" value="campeggio" checked style="accent-color:#16a34a;" />
           <span class="tipo-dot" style="background:#16a34a;"></span>Campeggi
         </label>
-        <label>
+        <label class="tipo-pill">
           <input type="checkbox" class="chk-tipo" value="sosta camper" checked style="accent-color:#2563eb;" />
-          <span class="tipo-dot" style="background:#2563eb;"></span>Sosta Camper
+          <span class="tipo-dot" style="background:#2563eb;"></span>Sosta
         </label>
-        <label>
+        <label class="tipo-pill">
           <input type="checkbox" class="chk-tipo" value="parcheggio" checked style="accent-color:#d97706;" />
           <span class="tipo-dot" style="background:#d97706;"></span>Parcheggi
         </label>
-        <label>
+        <label class="tipo-pill">
           <input type="checkbox" class="chk-tipo" value="bivacco" checked style="accent-color:#7c3aed;" />
           <span class="tipo-dot" style="background:#7c3aed;"></span>Bivacchi
         </label>
       </div>
-      <label>
-        <span>Date da verificare</span>
-        <input type="checkbox" id="mostraIgnoti" />
-      </label>
-      <label>
-        <span>Centra GPS</span>
-        <input type="checkbox" id="autoCentraGps" checked />
-      </label>
+
+      <div class="ctrl-toggles">
+        <label>
+          <input type="checkbox" id="mostraIgnoti" />
+          <span>Date da verificare</span>
+        </label>
+        <label>
+          <input type="checkbox" id="autoCentraGps" checked />
+          <span>Centra GPS</span>
+        </label>
+      </div>
+
       <div class="menu-footer-info">
         <span id="statoGpsTesto">GPS: ricerca posizione...</span>
-        <span>Cerca Campeggi v2.2</span>
+        <span>Cerca Campeggi v2.3</span>
       </div>
     </div>
   </header>
@@ -666,6 +831,23 @@
       <button class="route-mode-btn" id="btnModePiedi">🚶 A piedi</button>
     </div>
     <button class="route-close-btn" id="btnCloseRoute">✕</button>
+  </div>
+
+  <!-- Modale sblocco sezione Marocco -->
+  <div class="pwd-modal-overlay" id="pwdModal">
+    <div class="pwd-modal-card" id="pwdModalCard">
+      <h2>🔒 Sezione Marocco protetta</h2>
+      <p>Inserisci la password per sbloccare i campeggi e le aree sosta in Marocco. Lo sblocco verrà memorizzato su questo browser.</p>
+      <form id="formPwdMarocco">
+        <input type="text" autocomplete="username" value="Cerca Campeggi Marocco" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0;" />
+        <input type="password" id="inputPwdMarocco" autocomplete="current-password" placeholder="Inserisci password..." required />
+        <div class="pwd-errore" id="errorePwdMarocco">Password non valida.</div>
+        <div class="pwd-modal-actions">
+          <button type="button" class="pwd-btn pwd-btn-annulla" id="btnAnnullaPwd">Annulla</button>
+          <button type="submit" class="pwd-btn pwd-btn-sblocca">Sblocca 🔓</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <footer class="seo-summary">
@@ -727,21 +909,6 @@
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
-    // Legenda colori strutture
-    const legenda = L.control({ position: "bottomleft" });
-    legenda.onAdd = function () {
-      const div = L.DomUtil.create("div", "legenda-mappa");
-      div.innerHTML = `
-        <div class="legenda-riga"><span class="legenda-dot" style="background:#16a34a"></span>Campeggio</div>
-        <div class="legenda-riga"><span class="legenda-dot" style="background:#2563eb"></span>Sosta Camper</div>
-        <div class="legenda-riga"><span class="legenda-dot" style="background:#d97706"></span>Parcheggio</div>
-        <div class="legenda-riga"><span class="legenda-dot" style="background:#7c3aed"></span>Bivacco</div>
-        <div class="legenda-riga"><span class="legenda-dot" style="background:#94a3b8"></span>Date da verificare</div>
-      `;
-      return div;
-    };
-    legenda.addTo(map);
-
     const layerCampeggi = L.layerGroup().addTo(map);
     const layerPercorso = L.layerGroup().addTo(map);
     let elencoCampeggi = [];
@@ -759,12 +926,237 @@
       return JSON.parse(new TextDecoder().decode(out));
     }
 
+    // --- SISTEMA SBLOCCO PASSWORD MAROCCO (keys.json + localStorage) ---
+    const MAROCCO_STORAGE_KEY = "camperradar_marocco_key_v1";
+    let chiaveMaroccoSbloccata = null;
+    let callbackPwdSuccesso = null;
+    let callbackPwdAnnulla = null;
+
+    function sha256Bytes(bytesInput) {
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const l = bytesInput.length;
+      const bitLen = l * 8;
+      const padLen = ((l + 9 + 63) >> 6) << 6;
+      const buf = new Uint8Array(padLen);
+      buf.set(bytesInput);
+      buf[l] = 0x80;
+      const view = new DataView(buf.buffer);
+      view.setUint32(padLen - 4, bitLen, false);
+      const W = new Uint32Array(64);
+
+      for (let i = 0; i < padLen; i += 64) {
+        for (let t = 0; t < 16; t++) W[t] = view.getUint32(i + t * 4, false);
+        for (let t = 16; t < 64; t++) {
+          const s0 = ((W[t-15] >>> 7) | (W[t-15] << 25)) ^ ((W[t-15] >>> 18) | (W[t-15] << 14)) ^ (W[t-15] >>> 3);
+          const s1 = ((W[t-2] >>> 17) | (W[t-2] << 15)) ^ ((W[t-2] >>> 19) | (W[t-2] << 13)) ^ (W[t-2] >>> 10);
+          W[t] = (W[t-16] + s0 + W[t-7] + s1) >>> 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+          const ch = (e & f) ^ (~e & g);
+          const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + temp1) >>> 0;
+          d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+        }
+        H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+        H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+      }
+      const out = new Uint8Array(32);
+      const outView = new DataView(out.buffer);
+      for (let i = 0; i < 8; i++) outView.setUint32(i * 4, H[i], false);
+      return out;
+    }
+
+    function hexToBytes(hex) {
+      const bytes = new Uint8Array(hex.length / 2);
+      for (let i = 0; i < bytes.length; i++) {
+        bytes[i] = parseInt(hex.substr(i * 2, 2), 16);
+      }
+      return bytes;
+    }
+
+    function bytesToHex(bytes) {
+      return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function isMaroccoSbloccato() {
+      return chiaveMaroccoSbloccata !== null;
+    }
+
+    function ripristinaSbloccoMarocco() {
+      try {
+        const salvata = localStorage.getItem(MAROCCO_STORAGE_KEY);
+        if (salvata && /^[0-9a-f]{64}$/i.test(salvata)) {
+          chiaveMaroccoSbloccata = hexToBytes(salvata);
+        }
+      } catch (e) {}
+    }
+
+    const optMarocco = document.getElementById("optMarocco");
+    const btnSbloccaMarocco = document.getElementById("btnSbloccaMarocco");
+    const pwdModal = document.getElementById("pwdModal");
+    const pwdModalCard = document.getElementById("pwdModalCard");
+    const formPwdMarocco = document.getElementById("formPwdMarocco");
+    const inputPwdMarocco = document.getElementById("inputPwdMarocco");
+    const errorePwdMarocco = document.getElementById("errorePwdMarocco");
+    const btnAnnullaPwd = document.getElementById("btnAnnullaPwd");
+
+    function aggiornaEtichettaMarocco() {
+      const sbloccato = isMaroccoSbloccato();
+      if (optMarocco) {
+        optMarocco.textContent = sbloccato ? "Marocco (MA) 🔓" : "Marocco (MA) 🔒";
+      }
+      if (btnSbloccaMarocco) {
+        btnSbloccaMarocco.style.display = sbloccato ? "none" : "inline-block";
+      }
+    }
+
+    if (btnSbloccaMarocco) {
+      btnSbloccaMarocco.addEventListener("click", () => {
+        apriModalePasswordMarocco(() => {
+          aggiornaMappa();
+        });
+      });
+    }
+
+    function apriModalePasswordMarocco(onSuccess, onCancel) {
+      if (isMaroccoSbloccato()) {
+        if (onSuccess) onSuccess();
+        return;
+      }
+      callbackPwdSuccesso = onSuccess || null;
+      callbackPwdAnnulla = onCancel || null;
+      errorePwdMarocco.style.display = "none";
+      errorePwdMarocco.textContent = "Password non valida.";
+      inputPwdMarocco.value = "";
+      pwdModal.classList.add("attiva");
+      setTimeout(() => inputPwdMarocco.focus(), 60);
+    }
+
+    function chiudiModalePasswordMarocco(annullato = true) {
+      pwdModal.classList.remove("attiva");
+      const cbCancel = callbackPwdAnnulla;
+      callbackPwdSuccesso = null;
+      callbackPwdAnnulla = null;
+      if (annullato && cbCancel) cbCancel();
+    }
+
+    async function verificaPasswordMarocco() {
+      const pwd = inputPwdMarocco.value.trim();
+      if (!pwd) return;
+
+      errorePwdMarocco.style.display = "none";
+
+      try {
+        const resp = await fetch(`keys.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error("keys.json non trovato");
+        const datiKeys = await resp.json();
+
+        const encoder = new TextEncoder();
+        const pwdBytes = encoder.encode(pwd);
+        const verifySuffix = encoder.encode("VERIFY");
+
+        for (const voce of (datiKeys.keys || [])) {
+          const saltBytes = hexToBytes(voce.salt);
+          const inputHash = new Uint8Array(saltBytes.length + pwdBytes.length);
+          inputHash.set(saltBytes, 0);
+          inputHash.set(pwdBytes, saltBytes.length);
+
+          const chiaveDerivata = sha256Bytes(inputHash);
+
+          const inputVerify = new Uint8Array(chiaveDerivata.length + verifySuffix.length);
+          inputVerify.set(chiaveDerivata, 0);
+          inputVerify.set(verifySuffix, chiaveDerivata.length);
+
+          const verifierCalcolato = bytesToHex(sha256Bytes(inputVerify)).slice(0, 16);
+
+          if (verifierCalcolato === voce.verifier) {
+            const wrappedBytes = hexToBytes(voce.wrapped);
+            const chiaveArchivio = new Uint8Array(32);
+            for (let i = 0; i < 32; i++) {
+              chiaveArchivio[i] = wrappedBytes[i] ^ chiaveDerivata[i];
+            }
+
+            chiaveMaroccoSbloccata = chiaveArchivio;
+            try {
+              localStorage.setItem(MAROCCO_STORAGE_KEY, bytesToHex(chiaveArchivio));
+            } catch (e) {}
+
+            aggiornaEtichettaMarocco();
+            const cbOk = callbackPwdSuccesso;
+            chiudiModalePasswordMarocco(false);
+            if (cbOk) cbOk();
+            return;
+          }
+        }
+
+        errorePwdMarocco.textContent = "Password non valida.";
+        errorePwdMarocco.style.display = "block";
+        inputPwdMarocco.select();
+      } catch (err) {
+        console.error("Errore verifica password:", err);
+        errorePwdMarocco.textContent = "Impossibile verificare la password (keys.json non disponibile).";
+        errorePwdMarocco.style.display = "block";
+      }
+    }
+
+    formPwdMarocco.addEventListener("submit", (e) => {
+      e.preventDefault();
+      verificaPasswordMarocco();
+    });
+
+    btnAnnullaPwd.addEventListener("click", () => chiudiModalePasswordMarocco(true));
+    pwdModal.addEventListener("click", (e) => {
+      if (e.target === pwdModal) chiudiModalePasswordMarocco(true);
+    });
+    pwdModalCard.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && pwdModal.classList.contains("attiva")) {
+        chiudiModalePasswordMarocco(true);
+      }
+    });
+
+    ripristinaSbloccoMarocco();
+    aggiornaEtichettaMarocco();
+
     const btnMenu = document.getElementById("btnMenu");
     const pannelloControlli = document.getElementById("pannelloControlli");
 
-    btnMenu.addEventListener("click", () => {
+    function chiudiMenu() {
+      if (pannelloControlli.classList.contains("aperto")) {
+        pannelloControlli.classList.remove("aperto");
+        btnMenu.textContent = "☰";
+      }
+    }
+
+    btnMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
       const aperto = pannelloControlli.classList.toggle("aperto");
       btnMenu.textContent = aperto ? "✕" : "☰";
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        pannelloControlli.classList.contains("aperto") &&
+        !pannelloControlli.contains(e.target) &&
+        !btnMenu.contains(e.target)
+      ) {
+        chiudiMenu();
+      }
     });
 
     function creaIcona(colore) {
@@ -827,7 +1219,6 @@
     const statoGpsTesto = document.getElementById("statoGpsTesto");
     const contatore = document.getElementById("contatore");
 
-    // Elementi calcolo percorso
     const routeBanner = document.getElementById("routeBanner");
     const routeTesto = document.getElementById("routeTesto");
     const routeControls = document.getElementById("routeControls");
@@ -835,9 +1226,9 @@
     const btnModePiedi = document.getElementById("btnModePiedi");
     const btnCloseRoute = document.getElementById("btnCloseRoute");
 
-    let routeStart = null; // { lat, lon, nome }
-    let routeEnd = null;   // { lat, lon }
-    let routeMode = "driving"; // "driving" | "foot"
+    let routeStart = null;
+    let routeEnd = null;
+    let routeMode = "driving";
     let inAttesaDestinazione = false;
 
     const STORAGE_KEY = "camperradar_prefs_v1";
@@ -882,7 +1273,9 @@
           const prefs = JSON.parse(raw);
           inputInizio.value = prefs.dataInizio || defaultInizio;
           inputFine.value = prefs.dataFine || defaultFine;
-          filtroNazione.value = prefs.filtroNazione || "tutte";
+
+          const nazioneSalvata = prefs.filtroNazione || "tutte";
+          filtroNazione.value = (nazioneSalvata === "MA" && !isMaroccoSbloccato()) ? "tutte" : nazioneSalvata;
 
           if (Array.isArray(prefs.tipiAttivi)) {
             impostaTipiSelezionati(prefs.tipiAttivi);
@@ -906,8 +1299,10 @@
     }
 
     caricaPreferenze();
+    let ultimaNazioneValida = filtroNazione.value;
 
     map.on("dragstart", () => {
+      chiudiMenu();
       if (checkAutoCentra.checked) {
         checkAutoCentra.checked = false;
         salvaPreferenze();
@@ -922,7 +1317,6 @@
       }
     });
 
-    // Funzioni globali richiamate dai pulsanti nei popup
     window.avviaCalcoloDistanza = function (idStr) {
       const c = elencoCampeggi.find((item) => String(item.id) === String(idStr));
       if (!c) return;
@@ -1010,6 +1404,7 @@
     }
 
     map.on("click", (e) => {
+      chiudiMenu();
       if (!inAttesaDestinazione) return;
       inAttesaDestinazione = false;
       routeEnd = { lat: e.latlng.lat, lon: e.latlng.lng };
@@ -1238,6 +1633,7 @@
       const tipiSelezionati = new Set(getTipiSelezionati());
       const includiIgnoti = checkIgnoti.checked;
       const testoRicerca = inputRicerca.value.trim().toLowerCase();
+      const maroccoAperto = isMaroccoSbloccato();
 
       btnClearSearch.style.display = testoRicerca.length > 0 ? "block" : "none";
 
@@ -1250,11 +1646,20 @@
       }
 
       let visibili = 0;
+      let totaleAccessibili = 0;
 
       for (const c of elencoCampeggi) {
+        const nazioneRecord = String(c.nazione || "").toUpperCase();
+
+        if (nazioneRecord === "MA" && !maroccoAperto) {
+          continue;
+        }
+
+        totaleAccessibili++;
+
         if (c.lat == null || c.lon == null) continue;
 
-        if (nazioneSelezionata !== "tutte" && String(c.nazione || "").toUpperCase() !== nazioneSelezionata) {
+        if (nazioneSelezionata !== "tutte" && nazioneRecord !== nazioneSelezionata) {
           continue;
         }
 
@@ -1283,7 +1688,7 @@
       }
 
       contatore.style.background = "#16a34a";
-      contatore.textContent = `${visibili} / ${elencoCampeggi.length}`;
+      contatore.textContent = `${visibili} / ${totaleAccessibili}`;
     }
 
     function apriCampeggioDaUrl() {
@@ -1293,6 +1698,14 @@
 
       const c = elencoCampeggi.find((item) => String(item.id) === String(idCondiviso));
       if (!c || c.lat == null || c.lon == null) return;
+
+      if (String(c.nazione || "").toUpperCase() === "MA" && !isMaroccoSbloccato()) {
+        apriModalePasswordMarocco(() => {
+          aggiornaMappa();
+          apriCampeggioDaUrl();
+        });
+        return;
+      }
 
       let marker = markerPerId.get(String(c.id));
       if (!marker) {
@@ -1348,7 +1761,24 @@
 
     inputInizio.addEventListener("change", onFiltroChange);
     inputFine.addEventListener("change", onFiltroChange);
-    filtroNazione.addEventListener("change", onFiltroChange);
+
+    filtroNazione.addEventListener("change", () => {
+      if (filtroNazione.value === "MA" && !isMaroccoSbloccato()) {
+        apriModalePasswordMarocco(
+          () => {
+            ultimaNazioneValida = "MA";
+            onFiltroChange();
+          },
+          () => {
+            filtroNazione.value = ultimaNazioneValida;
+          }
+        );
+        return;
+      }
+      ultimaNazioneValida = filtroNazione.value;
+      onFiltroChange();
+    });
+
     checkboxesTipo.forEach((chk) => chk.addEventListener("change", onFiltroChange));
     checkIgnoti.addEventListener("change", onFiltroChange);
 
