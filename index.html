@@ -286,6 +286,38 @@
       flex-shrink: 0;
     }
 
+    .btn-itinerario-inline {
+      background: #e11d48;
+      border: 1px solid #be123c;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-itinerario-inline:hover {
+      background: #be123c;
+    }
+
+    .btn-richiedi-pwd-inline {
+      background: transparent;
+      border: 1px solid #d97706;
+      color: #fbbf24;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-richiedi-pwd-inline:hover {
+      background: rgba(217, 119, 6, 0.2);
+    }
+
     .menu-footer-info {
       display: none;
       font-size: 0.72rem;
@@ -296,7 +328,7 @@
     }
 
     /* Layout compatto flottante su tablet e smartphone */
-    @media (max-width: 1180px) {
+    @media (max-width: 1360px) {
       .header-top {
         display: flex;
         align-items: center;
@@ -383,6 +415,14 @@
       }
 
       .ctrl-toggles label {
+        font-size: 0.78rem;
+      }
+
+      .btn-itinerario-inline,
+      .btn-richiedi-pwd-inline {
+        width: 100%;
+        padding: 6px 8px;
+        border-radius: 7px;
         font-size: 0.78rem;
       }
 
@@ -623,6 +663,18 @@
       gap: 4px;
     }
 
+    .btn-preferito {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-preferito.attivo {
+      background: #e11d48;
+      color: #ffffff;
+      border-color: #be123c;
+    }
+
     .btn-naviga {
       background: #16a34a;
       color: #ffffff;
@@ -638,7 +690,7 @@
       color: #ffffff;
     }
 
-    /* Modale password Marocco */
+    /* Modali (password + richiesta + itinerario) */
     .pwd-modal-overlay {
       display: none;
       position: fixed;
@@ -663,7 +715,7 @@
       border-radius: 12px;
       padding: 20px;
       width: 100%;
-      max-width: 350px;
+      max-width: 360px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
       text-align: center;
     }
@@ -681,22 +733,40 @@
       line-height: 1.4;
     }
 
-    .pwd-modal-card input[type="password"] {
+    .pwd-modal-card input[type="password"],
+    .pwd-modal-card input[type="text"],
+    .pwd-modal-card input[type="email"],
+    .pwd-modal-card textarea {
       width: 100%;
       padding: 9px 11px;
       border-radius: 7px;
       border: 1px solid #475569;
       background: #0f172a;
       color: #f8fafc;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-bottom: 10px;
       -webkit-user-select: text;
       user-select: text;
+      font-family: inherit;
     }
 
-    .pwd-modal-card input[type="password"]:focus {
+    .pwd-modal-card input:focus,
+    .pwd-modal-card textarea:focus {
       outline: 2px solid #2563eb;
       border-color: #2563eb;
+    }
+
+    .pwd-form-group {
+      text-align: left;
+      margin-bottom: 4px;
+    }
+
+    .pwd-form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 4px;
     }
 
     .pwd-errore {
@@ -716,10 +786,15 @@
     .pwd-btn {
       border: none;
       border-radius: 7px;
-      padding: 8px 16px;
-      font-size: 0.84rem;
+      padding: 8px 14px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .pwd-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
     }
 
     .pwd-btn-annulla {
@@ -727,7 +802,7 @@
       color: #e2e8f0;
     }
 
-    .pwd-btn-annulla:hover {
+    .pwd-btn-annulla:hover:not(:disabled) {
       background: #475569;
     }
 
@@ -736,8 +811,285 @@
       color: #ffffff;
     }
 
-    .pwd-btn-sblocca:hover {
+    .pwd-btn-sblocca:hover:not(:disabled) {
       background: #1d4ed8;
+    }
+
+    .pwd-btn-richiedi {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .pwd-btn-richiedi:hover:not(:disabled) {
+      background: #b45309;
+    }
+
+    .pwd-link-richiesta {
+      display: inline-block;
+      margin-top: 12px;
+      background: transparent;
+      border: none;
+      color: #fbbf24;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Finestra Crea Itinerario */
+    .itin-modal-card {
+      max-width: 480px;
+      text-align: left;
+      max-height: 85dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .itin-lista {
+      list-style: none;
+      overflow-y: auto;
+      margin: 8px 0 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 46dvh;
+      padding-right: 2px;
+    }
+
+    .itin-riga {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .itin-num {
+      background: #e11d48;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .itin-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .itin-nome {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .itin-loc {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .itin-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .itin-move-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      width: 26px;
+      height: 26px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .itin-move-btn:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    .itin-move-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .itin-del-btn {
+      background: #7f1d1d;
+      border-color: #991b1b;
+    }
+
+    .itin-del-btn:hover {
+      background: #991b1b;
+    }
+
+    .itin-vuoto {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      padding: 18px 8px;
+    }
+
+    .itin-backup-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #334155;
+    }
+	.itin-tratta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #93c5fd;
+      padding: 2px 0;
+      font-weight: 600;
+    }
+
+    .itin-totale {
+      display: none;
+      background: #0f172a;
+      border: 1px solid #2563eb;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    /* Controllo Editor sulla mappa (sotto l'icona cartina) */
+    .leaflet-control-editor {
+      width: 36px !important;
+      height: 36px !important;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff !important;
+      color: #1e293b !important;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .leaflet-touch .leaflet-control-editor {
+      width: 44px !important;
+      height: 44px !important;
+    }
+
+    .leaflet-control-editor:hover {
+      background: #f1f5f9 !important;
+    }
+
+    .leaflet-control-editor.attivo {
+      background: #f59e0b !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .leaflet-control-editor.attivo:hover {
+      background: #d97706 !important;
+    }
+
+    #map.edit-mode-attivo,
+    #map.edit-mode-attivo .leaflet-grab {
+      cursor: crosshair !important;
+    }
+
+    .edit-banner {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fef3c7;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #f59e0b;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      z-index: 1250;
+      max-width: 94vw;
+      font-size: 0.84rem;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .edit-banner.attivo {
+      display: flex;
+    }
+
+    .edit-exit-btn {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .edit-exit-btn:hover {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .pwd-modal-card select,
+    .pwd-modal-card input[type="number"] {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 7px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      -webkit-user-select: text;
+      user-select: text;
+      font-family: inherit;
+    }
+
+    .pwd-modal-card select:focus,
+    .pwd-modal-card input[type="number"]:focus {
+      outline: 2px solid #2563eb;
+      border-color: #2563eb;
+    }
+
+    .edit-modal-card {
+      max-width: 420px;
+      text-align: left;
+      max-height: 88dvh;
+      overflow-y: auto;
+      border-color: #f59e0b;
+    }
+
+    .edit-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
   </style>
 </head>
@@ -747,7 +1099,7 @@
     <div class="header-top">
       <div class="brand">
         <h1>Cerca Campeggi</h1>
-        <span class="versione">v2.3</span>
+        <span class="versione">v2.8</span>
       </div>
 
       <div class="header-actions">
@@ -810,14 +1162,21 @@
           <span>Date da verificare</span>
         </label>
         <label>
+          <input type="checkbox" id="soloPreferiti" />
+          <span>❤️ Solo preferiti</span>
+        </label>
+        <label>
           <input type="checkbox" id="autoCentraGps" checked />
           <span>Centra GPS</span>
         </label>
       </div>
 
+      <button type="button" class="btn-itinerario-inline" id="btnApriItinerario">🗺️ Crea Itinerario</button>
+      <button type="button" class="btn-richiedi-pwd-inline" id="btnApriRichiestaPwd">🔑 Richiedi Password</button>
+
       <div class="menu-footer-info">
         <span id="statoGpsTesto">GPS: ricerca posizione...</span>
-        <span>Cerca Campeggi v2.3</span>
+        <span>Cerca Campeggi v2.8</span>
       </div>
     </div>
   </header>
@@ -833,11 +1192,16 @@
     <button class="route-close-btn" id="btnCloseRoute">✕</button>
   </div>
 
+  <div class="edit-banner" id="editBanner">
+    <span id="editBannerTesto">✏️ Modalità Editor attiva — Clicca sulla mappa per aggiungere un campeggio</span>
+    <button type="button" class="edit-exit-btn" id="btnEsciEditor">💾 Salva ed esci</button>
+  </div>
+
   <!-- Modale sblocco sezione Marocco -->
   <div class="pwd-modal-overlay" id="pwdModal">
     <div class="pwd-modal-card" id="pwdModalCard">
-      <h2>🔒 Sezione Marocco protetta</h2>
-      <p>Inserisci la password per sbloccare i campeggi e le aree sosta in Marocco. Lo sblocco verrà memorizzato su questo browser.</p>
+      <h2 id="pwdModalTitolo">🔒 Sezione Marocco protetta</h2>
+      <p id="pwdModalDescrizione">Inserisci la password per sbloccare i campeggi e le aree sosta in Marocco. Lo sblocco verrà memorizzato su questo browser.</p>
       <form id="formPwdMarocco">
         <input type="text" autocomplete="username" value="Cerca Campeggi Marocco" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;border:0;" />
         <input type="password" id="inputPwdMarocco" autocomplete="current-password" placeholder="Inserisci password..." required />
@@ -845,6 +1209,118 @@
         <div class="pwd-modal-actions">
           <button type="button" class="pwd-btn pwd-btn-annulla" id="btnAnnullaPwd">Annulla</button>
           <button type="submit" class="pwd-btn pwd-btn-sblocca">Sblocca 🔓</button>
+        </div>
+      </form>
+      <button type="button" class="pwd-link-richiesta" id="btnLinkRichiediPwd">🔑 Non hai la password? Richiedila qui</button>
+    </div>
+  </div>
+
+  <!-- Modale Richiesta Password (invio diretto mailto) -->
+  <div class="pwd-modal-overlay" id="modalRichiestaPwd" style="z-index: 2100;">
+    <div class="pwd-modal-card" id="modalRichiestaPwdCard" style="border-color: #d97706;">
+      <h2>🔑 Richiedi la Password</h2>
+      <p>L'accesso ai campeggi e alle aree sosta in Marocco è riservato. Compila il modulo per presentarti e ricevere la password.</p>
+      <form id="formRichiestaPwd">
+        <div class="pwd-form-group">
+          <label for="inputNomePwd">Nome e Cognome:</label>
+          <input type="text" id="inputNomePwd" required placeholder="Inserisci il tuo nome..." />
+        </div>
+        <div class="pwd-form-group">
+          <label for="inputEmailPwd">La tua Email:</label>
+          <input type="email" id="inputEmailPwd" required placeholder="nome@esempio.it" />
+        </div>
+        <div class="pwd-form-group">
+          <label for="inputMessaggioPwd">Breve presentazione:</label>
+          <textarea id="inputMessaggioPwd" required rows="3" placeholder="Sei un amico? Un camperista? Come hai scoperto il nostro sito..." style="resize:none;"></textarea>
+        </div>
+        <div class="pwd-modal-actions">
+          <button type="button" class="pwd-btn pwd-btn-annulla" id="btnChiudiRichiestaPwd">Annulla</button>
+          <button type="submit" class="pwd-btn pwd-btn-richiedi">Invia Richiesta ✉️</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Crea Itinerario -->
+  <div class="pwd-modal-overlay" id="modalItinerario" style="z-index: 2050;">
+    <div class="pwd-modal-card itin-modal-card" id="modalItinerarioCard">
+      <h2>🗺️ Crea Itinerario (Preferiti)</h2>
+      <p style="margin-bottom: 6px;">Ordina le tappe con <strong>▲</strong> e <strong>▼</strong> dalla partenza all'arrivo.</p>
+      <ul class="itin-lista" id="listaItinerario"></ul>
+	  <div class="itin-totale" id="itinTotale"></div>
+      <div class="itin-backup-row">
+        <button type="button" class="pwd-btn pwd-btn-annulla" id="btnEsportaItinerario" title="Salva file di backup">💾 Salva file</button>
+        <button type="button" class="pwd-btn pwd-btn-annulla" id="btnImportaItinerario" title="Carica file di backup">📂 Carica file</button>
+        <input type="file" id="inputImportaItinerario" accept=".json" style="display:none;" />
+      </div>
+      <div class="pwd-modal-actions" style="flex-wrap: wrap;">
+        <button type="button" class="pwd-btn pwd-btn-sblocca" id="btnDisegnaItinerario">🗺️ Mostra su mappa</button>
+        <button type="button" class="pwd-btn" id="btnApriGmapsItinerario" style="background:#16a34a; color:#fff;">🚗 Google Maps</button>
+        <button type="button" class="pwd-btn pwd-btn-annulla" id="btnChiudiItinerario">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Nuovo Campeggio (Editor) -->
+  <div class="pwd-modal-overlay" id="modalNuovoCampeggio" style="z-index: 2080;">
+    <div class="pwd-modal-card edit-modal-card" id="modalNuovoCampeggioCard">
+      <h2>✏️ Nuovo Campeggio</h2>
+      <p style="margin-bottom: 10px;">Conferma la creazione del nuovo punto. I campi non compilati verranno lasciati vuoti.</p>
+      <form id="formNuovoCampeggio">
+        <div class="pwd-form-group">
+          <label for="editNome">Nome (opzionale):</label>
+          <input type="text" id="editNome" placeholder="Lascia vuoto se non noto..." autocomplete="off" />
+        </div>
+        <div class="pwd-form-group">
+          <label for="editIndirizzo">Indirizzo (opzionale):</label>
+          <input type="text" id="editIndirizzo" placeholder="Lascia vuoto se non noto..." autocomplete="off" />
+        </div>
+        <div class="edit-form-grid">
+          <div class="pwd-form-group">
+            <label for="editNazione">Nazione (es. ES, MA):</label>
+            <input type="text" id="editNazione" maxlength="5" placeholder="Vuoto" autocomplete="off" />
+          </div>
+          <div class="pwd-form-group">
+            <label for="editTipo">Tipo:</label>
+            <select id="editTipo">
+              <option value="campeggio" selected>campeggio</option>
+              <option value="sosta camper">sosta camper</option>
+              <option value="parcheggio">parcheggio</option>
+              <option value="bivacco">bivacco</option>
+            </select>
+          </div>
+        </div>
+        <div class="edit-form-grid">
+          <div class="pwd-form-group">
+            <label for="editLat">Latitudine:</label>
+            <input type="number" step="any" id="editLat" required />
+          </div>
+          <div class="pwd-form-group">
+            <label for="editLon">Longitudine:</label>
+            <input type="number" step="any" id="editLon" required />
+          </div>
+        </div>
+        <div class="edit-form-grid">
+          <div class="pwd-form-group">
+            <label for="editAperInizio">Apertura da (MM-GG):</label>
+            <input type="text" id="editAperInizio" value="01-01" autocomplete="off" />
+          </div>
+          <div class="pwd-form-group">
+            <label for="editAperFine">Apertura a (MM-GG):</label>
+            <input type="text" id="editAperFine" value="12-31" autocomplete="off" />
+          </div>
+        </div>
+        <div class="pwd-form-group">
+          <label for="editNote">Note:</label>
+          <input type="text" id="editNote" value="Apertura annuale" autocomplete="off" />
+        </div>
+        <div class="pwd-form-group">
+          <label for="editUrlMaps">URL Google Maps (opzionale):</label>
+          <input type="text" id="editUrlMaps" placeholder="Lascia vuoto se non noto..." autocomplete="off" />
+        </div>
+        <div class="pwd-modal-actions" style="margin-top: 6px;">
+          <button type="button" class="pwd-btn pwd-btn-annulla" id="btnAnnullaNuovoCampeggio">Annulla</button>
+          <button type="submit" class="pwd-btn pwd-btn-richiedi">Conferma e Aggiungi ✓</button>
         </div>
       </form>
     </div>
@@ -902,9 +1378,7 @@
       btnInstall.style.display = "none";
     });
 
-	
-	
-	const map = L.map("map").setView([35.5, -5.0], 5);
+    const map = L.map("map").setView([35.5, -5.0], 5);
 
     const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -968,16 +1442,39 @@
 
     L.control.layers(baseMaps, null, { position: "topright" }).addTo(map);
 
+    let btnEditorMap = null;
+    const EditorControl = L.Control.extend({
+      options: { position: "topright" },
+      onAdd: function () {
+        const container = L.DomUtil.create("div", "leaflet-bar leaflet-control");
+        const btn = L.DomUtil.create("a", "leaflet-control-editor", container);
+        btn.href = "#";
+        btn.title = "Modalità Editor (aggiungi campeggi)";
+        btn.setAttribute("role", "button");
+        btn.setAttribute("aria-label", "Modalità Editor");
+        btn.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
+        L.DomEvent.disableClickPropagation(container);
+        L.DomEvent.disableScrollPropagation(container);
+        L.DomEvent.on(btn, "click", (e) => {
+          L.DomEvent.preventDefault(e);
+          L.DomEvent.stopPropagation(e);
+          toggleModalitaEditor();
+        });
+        btnEditorMap = btn;
+        return container;
+      }
+    });
+    new EditorControl().addTo(map);
+
     map.on("baselayerchange", (e) => {
       try {
         localStorage.setItem(MAP_STORAGE_KEY, e.name);
       } catch (err) {}
     });
-	
-	
 
     const layerCampeggi = L.layerGroup().addTo(map);
     const layerPercorso = L.layerGroup().addTo(map);
+    const layerNuoviEditor = L.layerGroup().addTo(map);
     let elencoCampeggi = [];
     const markerPerId = new Map();
 
@@ -993,9 +1490,12 @@
       return JSON.parse(new TextDecoder().decode(out));
     }
 
-    // --- SISTEMA SBLOCCO PASSWORD MAROCCO (keys.json + localStorage) ---
+    // --- SISTEMA SBLOCCO PASSWORD MAROCCO + EDITOR (keys.json + localStorage) ---
     const MAROCCO_STORAGE_KEY = "camperradar_marocco_key_v1";
+    const EDITOR_AUTH_STORAGE_KEY = "camperradar_editor_auth_v1";
     let chiaveMaroccoSbloccata = null;
+    let editorAutorizzato = false;
+    let richiestaSoloEditor = false;
     let callbackPwdSuccesso = null;
     let callbackPwdAnnulla = null;
 
@@ -1064,11 +1564,16 @@
       return chiaveMaroccoSbloccata !== null;
     }
 
+    function isEditorAutorizzato() {
+      return editorAutorizzato === true;
+    }
+
     function ripristinaSbloccoMarocco() {
       try {
         const salvata = localStorage.getItem(MAROCCO_STORAGE_KEY);
         if (salvata && /^[0-9a-f]{64}$/i.test(salvata)) {
           chiaveMaroccoSbloccata = hexToBytes(salvata);
+          editorAutorizzato = localStorage.getItem(EDITOR_AUTH_STORAGE_KEY) === "1";
         }
       } catch (e) {}
     }
@@ -1081,6 +1586,51 @@
     const inputPwdMarocco = document.getElementById("inputPwdMarocco");
     const errorePwdMarocco = document.getElementById("errorePwdMarocco");
     const btnAnnullaPwd = document.getElementById("btnAnnullaPwd");
+
+    // Modale Richiesta Password
+    const modalRichiestaPwd = document.getElementById("modalRichiestaPwd");
+    const modalRichiestaPwdCard = document.getElementById("modalRichiestaPwdCard");
+    const formRichiestaPwd = document.getElementById("formRichiestaPwd");
+    const btnApriRichiestaPwd = document.getElementById("btnApriRichiestaPwd");
+    const btnLinkRichiediPwd = document.getElementById("btnLinkRichiediPwd");
+    const btnChiudiRichiestaPwd = document.getElementById("btnChiudiRichiestaPwd");
+
+    function apriRichiestaPassword() {
+      chiudiMenu();
+      chiudiModalePasswordMarocco(true);
+      modalRichiestaPwd.classList.add("attiva");
+      setTimeout(() => document.getElementById("inputNomePwd").focus(), 60);
+    }
+
+    function chiudiRichiestaPassword() {
+      modalRichiestaPwd.classList.remove("attiva");
+    }
+
+    btnApriRichiestaPwd.addEventListener("click", apriRichiestaPassword);
+    btnLinkRichiediPwd.addEventListener("click", apriRichiestaPassword);
+    btnChiudiRichiestaPwd.addEventListener("click", chiudiRichiestaPassword);
+    modalRichiestaPwd.addEventListener("click", (e) => {
+      if (e.target === modalRichiestaPwd) chiudiRichiestaPassword();
+    });
+    modalRichiestaPwdCard.addEventListener("click", (e) => e.stopPropagation());
+
+    formRichiestaPwd.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("inputNomePwd").value.trim();
+      const emailUtente = document.getElementById("inputEmailPwd").value.trim();
+      const messaggio = document.getElementById("inputMessaggioPwd").value.trim();
+
+      const destinatario = "viaggivinicioeluisa@libero.it";
+      const oggetto = encodeURIComponent("Richiesta nuova password - Cerca Campeggi");
+      const corpo = encodeURIComponent(
+        `Richiesta Password da: ${nome}\n` +
+        `Email: ${emailUtente}\n\n` +
+        `Presentazione:\n${messaggio}`
+      );
+
+      chiudiRichiestaPassword();
+      window.location.href = `mailto:${destinatario}?subject=${oggetto}&body=${corpo}`;
+    });
 
     function aggiornaEtichettaMarocco() {
       const sbloccato = isMaroccoSbloccato();
@@ -1100,13 +1650,32 @@
       });
     }
 
-    function apriModalePasswordMarocco(onSuccess, onCancel) {
-      if (isMaroccoSbloccato()) {
+    const pwdModalTitolo = document.getElementById("pwdModalTitolo");
+    const pwdModalDescrizione = document.getElementById("pwdModalDescrizione");
+
+    function apriModalePasswordMarocco(onSuccess, onCancel, soloEditor = false) {
+      if (!soloEditor && isMaroccoSbloccato()) {
         if (onSuccess) onSuccess();
         return;
       }
+      if (soloEditor && isEditorAutorizzato()) {
+        if (onSuccess) onSuccess();
+        return;
+      }
+      richiestaSoloEditor = Boolean(soloEditor);
       callbackPwdSuccesso = onSuccess || null;
       callbackPwdAnnulla = onCancel || null;
+
+      if (richiestaSoloEditor) {
+        pwdModalTitolo.textContent = "🔒 Accesso Editor";
+        pwdModalDescrizione.textContent = "Inserisci una delle password autorizzate (n. 1 o n. 2) per attivare la modalità editor.";
+        btnLinkRichiediPwd.style.display = "none";
+      } else {
+        pwdModalTitolo.textContent = "🔒 Sezione Marocco protetta";
+        pwdModalDescrizione.textContent = "Inserisci la password per sbloccare i campeggi e le aree sosta in Marocco. Lo sblocco verrà memorizzato su questo browser.";
+        btnLinkRichiediPwd.style.display = "inline-block";
+      }
+
       errorePwdMarocco.style.display = "none";
       errorePwdMarocco.textContent = "Password non valida.";
       inputPwdMarocco.value = "";
@@ -1116,6 +1685,7 @@
 
     function chiudiModalePasswordMarocco(annullato = true) {
       pwdModal.classList.remove("attiva");
+      richiestaSoloEditor = false;
       const cbCancel = callbackPwdAnnulla;
       callbackPwdSuccesso = null;
       callbackPwdAnnulla = null;
@@ -1136,8 +1706,10 @@
         const encoder = new TextEncoder();
         const pwdBytes = encoder.encode(pwd);
         const verifySuffix = encoder.encode("VERIFY");
+        const listaKeys = datiKeys.keys || [];
 
-        for (const voce of (datiKeys.keys || [])) {
+        for (let idx = 0; idx < listaKeys.length; idx++) {
+          const voce = listaKeys[idx];
           const saltBytes = hexToBytes(voce.salt);
           const inputHash = new Uint8Array(saltBytes.length + pwdBytes.length);
           inputHash.set(saltBytes, 0);
@@ -1152,6 +1724,15 @@
           const verifierCalcolato = bytesToHex(sha256Bytes(inputVerify)).slice(0, 16);
 
           if (verifierCalcolato === voce.verifier) {
+            const isPwdEditor = (idx === 0 || idx === 1);
+
+            if (richiestaSoloEditor && !isPwdEditor) {
+              errorePwdMarocco.textContent = "Accesso editor riservato alle password n. 1 e n. 2.";
+              errorePwdMarocco.style.display = "block";
+              inputPwdMarocco.select();
+              return;
+            }
+
             const wrappedBytes = hexToBytes(voce.wrapped);
             const chiaveArchivio = new Uint8Array(32);
             for (let i = 0; i < 32; i++) {
@@ -1161,7 +1742,13 @@
             chiaveMaroccoSbloccata = chiaveArchivio;
             try {
               localStorage.setItem(MAROCCO_STORAGE_KEY, bytesToHex(chiaveArchivio));
-            } catch (e) {}
+              if (isPwdEditor) {
+                editorAutorizzato = true;
+                localStorage.setItem(EDITOR_AUTH_STORAGE_KEY, "1");
+              }
+            } catch (e) {
+              if (isPwdEditor) editorAutorizzato = true;
+            }
 
             aggiornaEtichettaMarocco();
             const cbOk = callbackPwdSuccesso;
@@ -1191,11 +1778,6 @@
       if (e.target === pwdModal) chiudiModalePasswordMarocco(true);
     });
     pwdModalCard.addEventListener("click", (e) => e.stopPropagation());
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && pwdModal.classList.contains("attiva")) {
-        chiudiModalePasswordMarocco(true);
-      }
-    });
 
     ripristinaSbloccoMarocco();
     aggiornaEtichettaMarocco();
@@ -1252,6 +1834,427 @@
     const iconaIgnota = creaIcona("#94a3b8");
     const iconaDestinazione = creaIcona("#dc2626");
 
+    const iconaPreferito = L.divIcon({
+      className: "",
+      html: `<div style="width:24px;height:24px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.5));">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="#e11d48" stroke="#ffffff" stroke-width="2" stroke-linejoin="round">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>`,
+      iconSize: [24, 24],
+      iconAnchor: [12, 12],
+      popupAnchor: [0, -12]
+    });
+
+    // --- GESTIONE PREFERITI (localStorage) ---
+    const PREFERITI_STORAGE_KEY = "camperradar_preferiti_v1";
+    let preferitiSet = new Set();
+
+    function caricaPreferiti() {
+      try {
+        const raw = localStorage.getItem(PREFERITI_STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) preferitiSet = new Set(arr.map(String));
+        }
+      } catch (e) {}
+    }
+
+    function salvaPreferiti() {
+      try {
+        localStorage.setItem(PREFERITI_STORAGE_KEY, JSON.stringify(Array.from(preferitiSet)));
+      } catch (e) {}
+    }
+
+    function isPreferito(id) {
+      return preferitiSet.has(String(id));
+    }
+
+    caricaPreferiti();
+
+    // --- GESTIONE FINESTRA CREA ITINERARIO ---
+    const modalItinerario = document.getElementById("modalItinerario");
+    const modalItinerarioCard = document.getElementById("modalItinerarioCard");
+    const listaItinerario = document.getElementById("listaItinerario");
+    const btnApriItinerario = document.getElementById("btnApriItinerario");
+    const btnChiudiItinerario = document.getElementById("btnChiudiItinerario");
+    const btnDisegnaItinerario = document.getElementById("btnDisegnaItinerario");
+    const btnApriGmapsItinerario = document.getElementById("btnApriGmapsItinerario");
+    const btnEsportaItinerario = document.getElementById("btnEsportaItinerario");
+    const btnImportaItinerario = document.getElementById("btnImportaItinerario");
+    const inputImportaItinerario = document.getElementById("inputImportaItinerario");
+
+    const itinTotale = document.getElementById("itinTotale");
+    let itinCalcToken = 0;
+
+    function formattaDurata(secondi) {
+      const minutiTotali = Math.round(secondi / 60);
+      const ore = Math.floor(minutiTotali / 60);
+      const min = minutiTotali % 60;
+      return ore > 0 ? `${ore}h ${min}min` : `${min} min`;
+    }
+
+    function distanzaLineaAriaKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function isInCanarie(c) {
+      return c.lat >= 27.0 && c.lat <= 29.6 && c.lon >= -18.5 && c.lon <= -13.2;
+    }
+
+    function isTrattaViaMare(t1, t2) {
+      const n1 = String(t1.nazione || "").toUpperCase();
+      const n2 = String(t2.nazione || "").toUpperCase();
+      if ((n1 === "MA" && n2 !== "" && n2 !== "MA") || (n2 === "MA" && n1 !== "" && n1 !== "MA")) {
+        return true;
+      }
+      // Controllo geografico Stretto di Gibilterra (Europa <-> Africa) anche se nazione vuota
+      const t1Africa = t1.lat < 35.95 && t1.lon > -10.5 && t1.lon < 12.0;
+      const t2Africa = t2.lat < 35.95 && t2.lon > -10.5 && t2.lon < 12.0;
+      if (t1Africa !== t2Africa && !isInCanarie(t1) && !isInCanarie(t2)) {
+        return true;
+      }
+      // Canarie <-> terraferma
+      if (isInCanarie(t1) !== isInCanarie(t2)) {
+        return true;
+      }
+      return false;
+    }
+
+    async function calcolaSingolaTratta(t1, t2, conGeometria = false) {
+      const kmAria = distanzaLineaAriaKm(t1.lat, t1.lon, t2.lat, t2.lon);
+      if (isTrattaViaMare(t1, t2)) {
+        return {
+          mare: true,
+          km: kmAria,
+          duration: 0,
+          coords: [[t1.lat, t1.lon], [t2.lat, t2.lon]]
+        };
+      }
+
+      const params = conGeometria ? "overview=full&geometries=geojson" : "overview=false";
+      const url = `https://router.project-osrm.org/route/v1/driving/${t1.lon},${t1.lat};${t2.lon},${t2.lat}?${params}`;
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Errore OSRM");
+        const data = await res.json();
+        if (!data.routes || data.routes.length === 0) throw new Error("Nessun percorso");
+
+        const route = data.routes[0];
+        return {
+          mare: false,
+          km: route.distance / 1000,
+          duration: route.duration,
+          coords: conGeometria
+            ? route.geometry.coordinates.map(([lon, lat]) => [lat, lon])
+            : null
+        };
+      } catch (e) {
+        return {
+          mare: true,
+          km: kmAria,
+          duration: 0,
+          coords: [[t1.lat, t1.lon], [t2.lat, t2.lon]]
+        };
+      }
+    }
+
+    async function aggiornaDistanzeItinerario(tappe) {
+      const myToken = ++itinCalcToken;
+      itinTotale.style.display = "block";
+      itinTotale.textContent = "Calcolo distanze tratta per tratta...";
+
+      const promesse = [];
+      for (let i = 0; i < tappe.length - 1; i++) {
+        promesse.push(calcolaSingolaTratta(tappe[i], tappe[i + 1], false));
+      }
+
+      const risultati = await Promise.all(promesse);
+      if (myToken !== itinCalcToken) return;
+
+      let kmStrada = 0;
+      let secStrada = 0;
+      let kmMare = 0;
+      let numTraversate = 0;
+
+      risultati.forEach((r, idx) => {
+        const el = listaItinerario.querySelector(`[data-leg="${idx}"]`);
+        if (r.mare) {
+          numTraversate++;
+          kmMare += r.km;
+          if (el) {
+            el.style.color = "#38bdf8";
+            el.textContent = `↓ ⛴️ Traversata mare · ~${r.km.toFixed(1)} km`;
+          }
+        } else {
+          kmStrada += r.km;
+          secStrada += r.duration;
+          if (el) {
+            el.style.color = "#93c5fd";
+            el.textContent = `↓ 🚗 ${r.km.toFixed(1)} km · ${formattaDurata(r.duration)}`;
+          }
+        }
+      });
+
+      if (numTraversate > 0) {
+        const labelTrav = numTraversate === 1 ? "1 traversata" : `${numTraversate} traversate`;
+        if (kmStrada > 0) {
+          itinTotale.innerHTML = `Strada: <strong>${kmStrada.toFixed(1)} km</strong> (${formattaDurata(secStrada)}) + <strong>${labelTrav}</strong> (~${kmMare.toFixed(1)} km)`;
+        } else {
+          itinTotale.innerHTML = `Solo mare: <strong>${labelTrav}</strong> (~${kmMare.toFixed(1)} km)`;
+        }
+      } else {
+        itinTotale.innerHTML = `Totale giro: <strong>${kmStrada.toFixed(1)} km</strong> (${formattaDurata(secStrada)})`;
+      }
+    }
+	
+	function getTappeItinerario() {
+      const maroccoAperto = isMaroccoSbloccato();
+      const tappe = [];
+      for (const id of preferitiSet) {
+        const c = elencoCampeggi.find((item) => String(item.id) === String(id));
+        if (!c || c.lat == null || c.lon == null) continue;
+        if (String(c.nazione || "").toUpperCase() === "MA" && !maroccoAperto) continue;
+        tappe.push(c);
+      }
+      return tappe;
+    }
+
+   function renderListaItinerario() {
+      const tappe = getTappeItinerario();
+      listaItinerario.innerHTML = "";
+
+      if (tappe.length === 0) {
+        listaItinerario.innerHTML = `<li class="itin-vuoto">Nessun preferito selezionato.<br>Apri un campeggio sulla mappa e premi <b>🤍 Aggiungi</b> per inserirlo nel giro.</li>`;
+        itinTotale.style.display = "none";
+        btnDisegnaItinerario.disabled = true;
+        btnApriGmapsItinerario.disabled = true;
+        btnEsportaItinerario.disabled = true;
+        return;
+      }
+
+      btnDisegnaItinerario.disabled = tappe.length < 2;
+      btnApriGmapsItinerario.disabled = tappe.length < 2;
+      btnEsportaItinerario.disabled = false;
+
+      tappe.forEach((c, idx) => {
+        const li = document.createElement("li");
+        li.className = "itin-riga";
+        const localita = c.indirizzo ? c.indirizzo : (c.nazione || "Località non indicata");
+        const safeId = String(c.id).replace(/'/g, "\\'");
+
+        li.innerHTML = `
+          <span class="itin-num">${idx + 1}</span>
+          <div class="itin-info">
+            <div class="itin-nome" title="${c.nome}">${c.nome}</div>
+            <div class="itin-loc" title="${localita}">📍 ${localita}</div>
+          </div>
+          <div class="itin-btns">
+            <button type="button" class="itin-move-btn" title="Sposta su" ${idx === 0 ? "disabled" : ""} onclick="spostaTappaItinerario(${idx}, -1)">▲</button>
+            <button type="button" class="itin-move-btn" title="Sposta giù" ${idx === tappe.length - 1 ? "disabled" : ""} onclick="spostaTappaItinerario(${idx}, 1)">▼</button>
+            <button type="button" class="itin-move-btn itin-del-btn" title="Rimuovi dai preferiti" onclick="rimuoviTappaItinerario('${safeId}')">✕</button>
+          </div>
+        `;
+        listaItinerario.appendChild(li);
+
+        if (idx < tappe.length - 1) {
+          const liTratta = document.createElement("li");
+          liTratta.className = "itin-tratta";
+          liTratta.setAttribute("data-leg", String(idx));
+          liTratta.textContent = "↓ 🚗 calcolo...";
+          listaItinerario.appendChild(liTratta);
+        }
+      });
+
+      if (tappe.length >= 2) {
+        aggiornaDistanzeItinerario(tappe);
+      } else {
+        itinTotale.style.display = "none";
+      }
+    }
+
+    window.spostaTappaItinerario = function (indice, direzione) {
+      const tappe = getTappeItinerario();
+      const nuovoIndice = indice + direzione;
+      if (nuovoIndice < 0 || nuovoIndice >= tappe.length) return;
+
+      const idsVisibili = tappe.map((c) => String(c.id));
+      const temp = idsVisibili[indice];
+      idsVisibili[indice] = idsVisibili[nuovoIndice];
+      idsVisibili[nuovoIndice] = temp;
+
+      const setVisibili = new Set(idsVisibili);
+      const altriIds = Array.from(preferitiSet).filter((id) => !setVisibili.has(id));
+      preferitiSet = new Set([...idsVisibili, ...altriIds]);
+
+      salvaPreferiti();
+      renderListaItinerario();
+    };
+
+    window.rimuoviTappaItinerario = function (idStr) {
+      preferitiSet.delete(String(idStr));
+      salvaPreferiti();
+      aggiornaMappa();
+      renderListaItinerario();
+    };
+
+    function apriModalItinerario() {
+      chiudiMenu();
+      renderListaItinerario();
+      modalItinerario.classList.add("attiva");
+    }
+
+    function chiudiModalItinerario() {
+      modalItinerario.classList.remove("attiva");
+    }
+
+    btnApriItinerario.addEventListener("click", apriModalItinerario);
+    btnChiudiItinerario.addEventListener("click", chiudiModalItinerario);
+    modalItinerario.addEventListener("click", (e) => {
+      if (e.target === modalItinerario) chiudiModalItinerario();
+    });
+    modalItinerarioCard.addEventListener("click", (e) => e.stopPropagation());
+
+    btnEsportaItinerario.addEventListener("click", () => {
+      const ids = Array.from(preferitiSet);
+      if (ids.length === 0) return;
+      const blob = new Blob([JSON.stringify({ preferiti: ids }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "itinerario-campeggi.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    btnImportaItinerario.addEventListener("click", () => {
+      inputImportaItinerario.value = "";
+      inputImportaItinerario.click();
+    });
+
+    inputImportaItinerario.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const lista = Array.isArray(parsed) ? parsed : parsed.preferiti;
+          if (!Array.isArray(lista)) throw new Error("Formato non valido");
+          preferitiSet = new Set(lista.map(String));
+          salvaPreferiti();
+          aggiornaMappa();
+          renderListaItinerario();
+          alert(`Itinerario caricato (${preferitiSet.size} tappe).`);
+        } catch (err) {
+          alert("File itinerario non valido.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    btnDisegnaItinerario.addEventListener("click", async () => {
+      const tappe = getTappeItinerario();
+      if (tappe.length < 2) return;
+
+      chiudiModalItinerario();
+      inAttesaDestinazione = false;
+      routeStart = null;
+      routeEnd = null;
+      layerPercorso.clearLayers();
+      routeControls.style.display = "none";
+      routeTesto.textContent = `Calcolo itinerario (${tappe.length} tappe)...`;
+      routeBanner.classList.add("attivo");
+
+      const promesse = [];
+      for (let i = 0; i < tappe.length - 1; i++) {
+        promesse.push(calcolaSingolaTratta(tappe[i], tappe[i + 1], true));
+      }
+
+      const risultati = await Promise.all(promesse);
+      const bounds = L.latLngBounds();
+      let kmStrada = 0;
+      let secStrada = 0;
+      let numTraversate = 0;
+
+      risultati.forEach((r, idx) => {
+        if (r.mare) {
+          numTraversate++;
+          const lineaMare = L.polyline(r.coords, {
+            color: "#0284c7",
+            weight: 4,
+            opacity: 0.9,
+            dashArray: "8, 8"
+          })
+            .bindPopup(`⛴️ <b>Traversata mare</b><br>Tappa ${idx + 1} → ${idx + 2} (~${r.km.toFixed(1)} km)`)
+            .addTo(layerPercorso);
+          bounds.extend(lineaMare.getBounds());
+        } else {
+          kmStrada += r.km;
+          secStrada += r.duration;
+          const lineaStrada = L.polyline(r.coords, {
+            color: "#e11d48",
+            weight: 5,
+            opacity: 0.88
+          }).addTo(layerPercorso);
+          bounds.extend(lineaStrada.getBounds());
+        }
+      });
+
+      tappe.forEach((c, idx) => {
+        const iconaNum = L.divIcon({
+          className: "",
+          html: `<div style="background:#e11d48;color:#fff;border:2px solid #fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,0.5);">${idx + 1}</div>`,
+          iconSize: [22, 22],
+          iconAnchor: [11, 11]
+        });
+        L.marker([c.lat, c.lon], { icon: iconaNum, zIndexOffset: 900 })
+          .bindPopup(`<b>Tappa ${idx + 1}:</b> ${c.nome}`)
+          .addTo(layerPercorso);
+        bounds.extend([c.lat, c.lon]);
+      });
+
+      if (bounds.isValid()) {
+        map.fitBounds(bounds, { padding: [40, 40] });
+      }
+
+      const tempoStr = formattaDurata(secStrada);
+      if (numTraversate > 0) {
+        const travStr = numTraversate === 1 ? "1 ⛴️" : `${numTraversate} ⛴️`;
+        routeTesto.textContent = kmStrada > 0
+          ? `Itinerario (${tappe.length} tappe): ${kmStrada.toFixed(1)} km (${tempoStr}) + ${travStr}`
+          : `Itinerario (${tappe.length} tappe): ${travStr}`;
+      } else {
+        routeTesto.textContent = `Itinerario (${tappe.length} tappe): ${kmStrada.toFixed(1)} km (${tempoStr})`;
+      }
+    });
+
+    btnApriGmapsItinerario.addEventListener("click", () => {
+      const tappe = getTappeItinerario();
+      if (tappe.length < 2) return;
+      const path = tappe.map((c) => `${c.lat},${c.lon}`).join("/");
+      window.open(`https://www.google.com/maps/dir/${path}`, "_blank", "noopener");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (pwdModal.classList.contains("attiva")) chiudiModalePasswordMarocco(true);
+        if (modalRichiestaPwd.classList.contains("attiva")) chiudiRichiestaPassword();
+        if (modalItinerario.classList.contains("attiva")) chiudiModalItinerario();
+        if (modalNuovoCampeggio.classList.contains("attiva")) chiudiModalNuovoCampeggio();
+      }
+    });
+
     const CONFIG_TIPO = {
       "campeggio": { label: "Campeggio", badgeClass: "tipo-campeggio" },
       "sosta camper": { label: "Sosta Camper", badgeClass: "tipo-sosta" },
@@ -1282,6 +2285,7 @@
     const filtroNazione = document.getElementById("filtroNazione");
     const checkboxesTipo = Array.from(document.querySelectorAll(".chk-tipo"));
     const checkIgnoti = document.getElementById("mostraIgnoti");
+    const checkSoloPreferiti = document.getElementById("soloPreferiti");
     const checkAutoCentra = document.getElementById("autoCentraGps");
     const statoGpsTesto = document.getElementById("statoGpsTesto");
     const contatore = document.getElementById("contatore");
@@ -1319,6 +2323,7 @@
           filtroNazione: filtroNazione.value,
           tipiAttivi: getTipiSelezionati(),
           mostraIgnoti: checkIgnoti.checked,
+          soloPreferiti: checkSoloPreferiti.checked,
           autoCentraGps: checkAutoCentra.checked
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
@@ -1355,6 +2360,7 @@
           }
 
           checkIgnoti.checked = Boolean(prefs.mostraIgnoti);
+          checkSoloPreferiti.checked = Boolean(prefs.soloPreferiti);
           checkAutoCentra.checked = prefs.autoCentraGps !== undefined ? Boolean(prefs.autoCentraGps) : true;
           return;
         }
@@ -1383,6 +2389,22 @@
         map.setView(ultimaPosizioneUtente, zoomAttuale < 11 ? 11 : zoomAttuale);
       }
     });
+
+    window.togglePreferito = function (idStr) {
+      const id = String(idStr);
+      if (preferitiSet.has(id)) {
+        preferitiSet.delete(id);
+      } else {
+        preferitiSet.add(id);
+      }
+      salvaPreferiti();
+      aggiornaMappa();
+
+      const marker = markerPerId.get(id);
+      if (marker) {
+        marker.openPopup();
+      }
+    };
 
     window.avviaCalcoloDistanza = function (idStr) {
       const c = elencoCampeggi.find((item) => String(item.id) === String(idStr));
@@ -1470,8 +2492,193 @@
       }
     }
 
+    // --- MODALITÀ EDITOR (aggiunta nuovi campeggi -> nuovi_camping.json) ---
+    let editModeAttivo = false;
+    let nuoviCampeggiSessione = [];
+
+    const editBanner = document.getElementById("editBanner");
+    const editBannerTesto = document.getElementById("editBannerTesto");
+    const btnEsciEditor = document.getElementById("btnEsciEditor");
+    const modalNuovoCampeggio = document.getElementById("modalNuovoCampeggio");
+    const modalNuovoCampeggioCard = document.getElementById("modalNuovoCampeggioCard");
+    const formNuovoCampeggio = document.getElementById("formNuovoCampeggio");
+    const btnAnnullaNuovoCampeggio = document.getElementById("btnAnnullaNuovoCampeggio");
+
+    const editNome = document.getElementById("editNome");
+    const editIndirizzo = document.getElementById("editIndirizzo");
+    const editNazione = document.getElementById("editNazione");
+    const editTipo = document.getElementById("editTipo");
+    const editLat = document.getElementById("editLat");
+    const editLon = document.getElementById("editLon");
+    const editAperInizio = document.getElementById("editAperInizio");
+    const editAperFine = document.getElementById("editAperFine");
+    const editNote = document.getElementById("editNote");
+    const editUrlMaps = document.getElementById("editUrlMaps");
+
+    const iconaNuovoEditor = creaIcona("#f59e0b");
+
+    function generaNuovoIdCampeggio() {
+      let maxNum = 0;
+      const tutti = [...elencoCampeggi, ...nuoviCampeggiSessione];
+      for (const item of tutti) {
+        const m = String(item.id || "").match(/^idx_(\d+)$/i);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (n > maxNum) maxNum = n;
+        }
+      }
+      return `idx_${maxNum + 1}`;
+    }
+
+    function aggiornaEditBanner() {
+      const n = nuoviCampeggiSessione.length;
+      if (n === 0) {
+        editBannerTesto.textContent = "✏️ Modalità Editor attiva — Clicca sulla mappa per aggiungere un campeggio";
+        btnEsciEditor.textContent = "✕ Esci";
+      } else {
+        editBannerTesto.textContent = `✏️ Modalità Editor attiva — ${n} nuov${n === 1 ? "o" : "i"} campeggi${n === 1 ? "o" : ""} da salvare`;
+        btnEsciEditor.textContent = `💾 Salva (${n}) ed esci`;
+      }
+    }
+
+    function salvaNuoviCampingJson() {
+      if (nuoviCampeggiSessione.length === 0) return;
+      const jsonStr = JSON.stringify(nuoviCampeggiSessione, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "nuovi_camping.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function attivaModalitaEditor() {
+      chiudiMenu();
+      inAttesaDestinazione = false;
+      routeStart = null;
+      routeEnd = null;
+      layerPercorso.clearLayers();
+      routeBanner.classList.remove("attivo");
+
+      editModeAttivo = true;
+      if (btnEditorMap) btnEditorMap.classList.add("attivo");
+      document.getElementById("map").classList.add("edit-mode-attivo");
+      aggiornaEditBanner();
+      editBanner.classList.add("attivo");
+    }
+
+    function disattivaModalitaEditor() {
+      editModeAttivo = false;
+      if (btnEditorMap) btnEditorMap.classList.remove("attivo");
+      document.getElementById("map").classList.remove("edit-mode-attivo");
+      editBanner.classList.remove("attivo");
+      chiudiModalNuovoCampeggio();
+
+      if (nuoviCampeggiSessione.length > 0) {
+        salvaNuoviCampingJson();
+        nuoviCampeggiSessione = [];
+      }
+    }
+
+    function toggleModalitaEditor() {
+      if (editModeAttivo) {
+        disattivaModalitaEditor();
+        return;
+      }
+      if (isEditorAutorizzato()) {
+        attivaModalitaEditor();
+      } else {
+        apriModalePasswordMarocco(
+          () => {
+            aggiornaMappa();
+            attivaModalitaEditor();
+          },
+          null,
+          true
+        );
+      }
+    }
+
+    function apriModalNuovoCampeggio(lat, lon) {
+      editNome.value = "";
+      editIndirizzo.value = "";
+      editNazione.value = "";
+      editTipo.value = "campeggio";
+      editLat.value = Number(lat.toFixed(7));
+      editLon.value = Number(lon.toFixed(7));
+      editAperInizio.value = "01-01";
+      editAperFine.value = "12-31";
+      editNote.value = "Apertura annuale";
+      editUrlMaps.value = "";
+      modalNuovoCampeggio.classList.add("attiva");
+      setTimeout(() => editNome.focus(), 60);
+    }
+
+    function chiudiModalNuovoCampeggio() {
+      modalNuovoCampeggio.classList.remove("attiva");
+    }
+
+    btnEsciEditor.addEventListener("click", disattivaModalitaEditor);
+    btnAnnullaNuovoCampeggio.addEventListener("click", chiudiModalNuovoCampeggio);
+    modalNuovoCampeggio.addEventListener("click", (e) => {
+      if (e.target === modalNuovoCampeggio) chiudiModalNuovoCampeggio();
+    });
+    modalNuovoCampeggioCard.addEventListener("click", (e) => e.stopPropagation());
+
+    formNuovoCampeggio.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const latNum = parseFloat(editLat.value);
+      const lonNum = parseFloat(editLon.value);
+      if (Number.isNaN(latNum) || Number.isNaN(lonNum)) {
+        alert("Latitudine e longitudine non valide.");
+        return;
+      }
+
+      const aperInizio = editAperInizio.value.trim();
+      const aperFine = editAperFine.value.trim();
+      const apertureVal = (aperInizio && aperFine) ? [[aperInizio, aperFine]] : [["01-01", "12-31"]];
+
+      const nuovoCampeggio = {
+        id: generaNuovoIdCampeggio(),
+        nome: editNome.value.trim(),
+        indirizzo: editIndirizzo.value.trim(),
+        nazione: editNazione.value.trim().toUpperCase(),
+        lat: latNum,
+        lon: lonNum,
+        url_maps: editUrlMaps.value.trim(),
+        aperture: apertureVal,
+        note: editNote.value.trim(),
+        tipo: editTipo.value || "campeggio"
+      };
+
+      nuoviCampeggiSessione.push(nuovoCampeggio);
+      elencoCampeggi.push(nuovoCampeggio);
+
+      L.marker([nuovoCampeggio.lat, nuovoCampeggio.lon], {
+        icon: iconaNuovoEditor,
+        zIndexOffset: 700
+      })
+        .bindPopup(
+          `<div class="popup-titolo">${nuovoCampeggio.nome || "(Nuovo campeggio)"}</div>` +
+          `<div class="popup-id">ID: ${nuovoCampeggio.id} (nuovo)</div>` +
+          `<div style="font-size:0.8rem;">Lat: ${nuovoCampeggio.lat}, Lon: ${nuovoCampeggio.lon}</div>`
+        )
+        .addTo(layerNuoviEditor);
+
+      aggiornaMappa();
+      aggiornaEditBanner();
+      chiudiModalNuovoCampeggio();
+    });
+
     map.on("click", (e) => {
       chiudiMenu();
+      if (editModeAttivo) {
+        apriModalNuovoCampeggio(e.latlng.lat, e.latlng.lng);
+        return;
+      }
       if (!inAttesaDestinazione) return;
       inAttesaDestinazione = false;
       routeEnd = { lat: e.latlng.lat, lon: e.latlng.lng };
@@ -1666,6 +2873,7 @@
       const acsiSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(`${c.nome || ""} ACSI`)}`;
       const navigaUrl = `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}&travelmode=driving`;
       const safeId = String(c.id).replace(/'/g, "\\'");
+      const pref = isPreferito(c.id);
 
       return `
         <div class="popup-titolo">${c.nome}</div>
@@ -1683,6 +2891,7 @@
           ${tipoStruttura === "campeggio" ? `<a class="popup-link" href="${acsiSearchUrl}" target="_blank" rel="noopener">Verifica ACSI ↗</a>` : ""}
         </div>
         <div class="popup-actions">
+          <button class="popup-btn btn-preferito ${pref ? "attivo" : ""}" onclick="togglePreferito('${safeId}')">${pref ? "❤️ Preferito" : "🤍 Aggiungi"}</button>
           <a class="popup-btn btn-naviga" href="${navigaUrl}" target="_blank" rel="noopener">🚗 Naviga</a>
           <button class="popup-btn btn-distanza" onclick="avviaCalcoloDistanza('${safeId}')">📏 Distanza</button>
           <button class="popup-btn btn-condividi" onclick="condividiCampeggio('${safeId}')">📤 Condividi</button>
@@ -1699,6 +2908,7 @@
       const nazioneSelezionata = filtroNazione.value;
       const tipiSelezionati = new Set(getTipiSelezionati());
       const includiIgnoti = checkIgnoti.checked;
+      const soloPref = checkSoloPreferiti.checked;
       const testoRicerca = inputRicerca.value.trim().toLowerCase();
       const maroccoAperto = isMaroccoSbloccato();
 
@@ -1726,6 +2936,9 @@
 
         if (c.lat == null || c.lon == null) continue;
 
+        const pref = isPreferito(c.id);
+        if (soloPref && !pref) continue;
+
         if (nazioneSelezionata !== "tutte" && nazioneRecord !== nazioneSelezionata) {
           continue;
         }
@@ -1744,10 +2957,15 @@
 
         visibili++;
 
-        const icona = stato === true ? (ICONE_TIPO[tipoStruttura] || ICONE_TIPO["campeggio"]) : iconaIgnota;
+        const icona = pref
+          ? iconaPreferito
+          : (stato === true ? (ICONE_TIPO[tipoStruttura] || ICONE_TIPO["campeggio"]) : iconaIgnota);
         const popupHtml = creaPopupHtml(c, tipoStruttura, stato);
 
-        const m = L.marker([c.lat, c.lon], { icon: icona })
+        const m = L.marker([c.lat, c.lon], {
+          icon: icona,
+          zIndexOffset: pref ? 500 : 0
+        })
           .bindPopup(popupHtml)
           .addTo(layerCampeggi);
 
@@ -1778,8 +2996,11 @@
       if (!marker) {
         const tipoStruttura = rilevaTipoStruttura(c);
         const stato = isApertoNelPeriodo(c.aperture, inputInizio.value, inputFine.value);
-        const icona = stato === true ? (ICONE_TIPO[tipoStruttura] || ICONE_TIPO["campeggio"]) : iconaIgnota;
-        marker = L.marker([c.lat, c.lon], { icon: icona })
+        const pref = isPreferito(c.id);
+        const icona = pref
+          ? iconaPreferito
+          : (stato === true ? (ICONE_TIPO[tipoStruttura] || ICONE_TIPO["campeggio"]) : iconaIgnota);
+        marker = L.marker([c.lat, c.lon], { icon: icona, zIndexOffset: pref ? 500 : 0 })
           .bindPopup(creaPopupHtml(c, tipoStruttura, stato))
           .addTo(layerCampeggi);
       }
@@ -1848,6 +3069,7 @@
 
     checkboxesTipo.forEach((chk) => chk.addEventListener("change", onFiltroChange));
     checkIgnoti.addEventListener("change", onFiltroChange);
+    checkSoloPreferiti.addEventListener("change", onFiltroChange);
 
     avviaTracciamentoGps();
   </script>
